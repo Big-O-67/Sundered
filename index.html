@@ -6,41 +6,84 @@
   <title>SUNDERED — Online Store</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140'%3E%3Cpolygon points='56,6 20,30 20,64 52,78 52,54 36,45 56,32' fill='%232563eb'/%3E%3Cpolygon points='56,6 56,32 36,45 20,30' fill='%2338bdf8'/%3E%3Cpolygon points='20,84 54,98 54,136 20,112' fill='%231d4ed8'/%3E%3Cpolygon points='20,84 40,78 54,98' fill='%2338bdf8'/%3E%3Cpolygon points='64,16 100,38 100,60 76,48 64,58' fill='%230284c7'/%3E%3Cpolygon points='64,66 100,78 100,114 62,136 62,110 82,96 64,86' fill='%232563eb'/%3E%3Cpolygon points='100,78 82,96 100,114' fill='%23091326'/%3E%3C/svg%3E">
   <style>
-    /* =========================================
-       EDITABLE: COLORES Y ESTILOS PRINCIPALES
-       ========================================= */
     :root {
-      --color-principal: #2563eb;   /* Azul vibrante del logo y botones */
-      --color-hover: #1d4ed8;       /* Azul más oscuro al pasar el mouse */
-      --color-oscuro: #0f172a;      /* Azul marino / negro profundo */
-      --color-fondo: #f8fafc;       /* Fondo claro de la sección de productos */
-      --color-texto: #0f172a;       /* Texto principal oscuro */
-      --color-tarjeta: #ffffff;    /* Fondo blanco de cada producto */
+      --color-principal: #2563eb;
+      --neon-cian: #38bdf8;
+      --neon-purpura: #a855f7;
+      --oscuro-boton: #090d16;
+      --color-fondo: #f8fafc;
+      --color-texto: #0f172a;
+      --color-tarjeta: #ffffff;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
     html { scroll-behavior: smooth; }
     body { background: var(--color-fondo); color: var(--color-texto); padding-bottom: 80px; }
 
-    /* Barra Superior de Administrador (oculta por defecto) */
+    /* ============================================================
+       ESTILO DE BOTONES NEÓN (DEL MOCKUP)
+       ============================================================ */
+    .btn-neon-cian {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, #090d16 100%);
+      color: #ffffff;
+      border: 1.5px solid var(--neon-cian);
+      border-radius: 999px;
+      padding: 0.6rem 1.4rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35), inset 0 0 8px rgba(56, 189, 248, 0.15);
+      transition: all 0.25s ease;
+    }
+    .btn-neon-cian:hover {
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.7), inset 0 0 12px rgba(56, 189, 248, 0.3);
+      transform: translateY(-2px);
+      background: #0f172a;
+    }
+
+    .btn-neon-purpura {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, #090d16 100%);
+      color: #ffffff;
+      border: 1.5px solid var(--neon-purpura);
+      border-radius: 999px;
+      padding: 0.6rem 1.4rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.35), inset 0 0 8px rgba(168, 85, 247, 0.15);
+      transition: all 0.25s ease;
+    }
+    .btn-neon-purpura:hover, .btn-neon-purpura.activo {
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.75), inset 0 0 12px rgba(168, 85, 247, 0.35);
+      transform: translateY(-2px);
+      background: #130b24;
+    }
+
+    /* Barra Superior de Administrador */
     .barra-admin {
       display: none;
-      background: #0f172a;
+      background: #090d16;
       color: white;
       padding: 0.75rem 5%;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      border-bottom: 2px solid var(--color-principal);
+      border-bottom: 1.5px solid var(--neon-cian);
     }
     .barra-admin.activa { display: flex; }
     .acciones-admin { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn-admin-nuevo { background: #16a34a; color: white; border: none; padding: 0.45rem 0.9rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
-    .btn-admin-exportar { background: #eab308; color: #0f172a; border: none; padding: 0.45rem 0.9rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
-    .btn-admin-salir { background: #ef4444; color: white; border: none; padding: 0.45rem 0.9rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
 
-    /* Encabezado Blanco (Igual al diseño) */
+    /* Encabezado */
     header {
       background: #ffffff;
       padding: 0.85rem 5%;
@@ -65,7 +108,7 @@
       flex-shrink: 0;
     }
 
-    /* Buscador Central en el Header */
+    /* Buscador Central */
     .buscador-header {
       flex-grow: 1;
       max-width: 520px;
@@ -75,17 +118,17 @@
     }
     .buscador-header span {
       position: absolute;
-      left: 14px;
+      left: 16px;
       color: #94a3b8;
       font-size: 0.95rem;
       pointer-events: none;
     }
     .buscador-header input {
       width: 100%;
-      padding: 0.55rem 1rem 0.55rem 2.4rem;
+      padding: 0.55rem 1rem 0.55rem 2.5rem;
       background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
       font-size: 0.95rem;
       color: var(--color-texto);
       outline: none;
@@ -93,36 +136,29 @@
     }
     .buscador-header input:focus {
       background: #ffffff;
-      border-color: var(--color-principal);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      border-color: var(--neon-cian);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
     }
 
-    /* Iconos Derecha del Header (Perfil y Carrito) */
+    /* Iconos Derecha del Header (Perfil y Carrito Neón) */
     .acciones-header {
       display: flex;
       align-items: center;
-      gap: 1.2rem;
+      gap: 0.8rem;
       flex-shrink: 0;
     }
-    .btn-icono-header {
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: #0f172a;
-      font-size: 1rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 0.4rem 0.6rem;
-      border-radius: 8px;
-      transition: background 0.2s;
+    .btn-perfil-neon {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border-radius: 50%;
     }
-    .btn-icono-header:hover { background: #f1f5f9; }
+    .btn-carrito-neon {
+      padding: 0.5rem 1.1rem;
+      font-size: 0.9rem;
+    }
 
-    /* ============================================================
-       SECCIÓN HERO CON EL DEGRADADO AZUL A NEGRO EN LA ZONA MARCADA
-       ============================================================ */
+    /* Hero con Degradado Azul a Negro */
     .hero-sundered {
       background: linear-gradient(90deg, #2563eb 0%, #172554 50%, #090d16 100%);
       padding: 3.5rem 5%;
@@ -133,11 +169,10 @@
       text-align: center;
     }
 
-    /* Recuadro Central Blanco con Logo SUNDERED */
     .tarjeta-logo-hero {
       background: #ffffff;
       padding: 2.5rem 4rem;
-      border-radius: 6px;
+      border-radius: 8px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
       display: flex;
       flex-direction: column;
@@ -154,31 +189,20 @@
       line-height: 1;
     }
 
-    /* Subtítulo y Botón SHOP NOW sobre el degradado */
     .subtitulo-hero {
       color: #f8fafc;
       font-size: 1.15rem;
       letter-spacing: 3px;
       margin-top: 1.4rem;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.3rem;
       font-weight: 400;
     }
     .btn-shop-now {
-      background: var(--color-principal);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 0.75rem 2rem;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      letter-spacing: 1px;
+      padding: 0.8rem 2.4rem;
+      font-size: 0.95rem;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
-      transition: all 0.2s;
-    }
-    .btn-shop-now:hover {
-      background: var(--color-hover);
-      transform: translateY(-2px);
+      font-weight: 700;
     }
 
     /* Catálogo de Productos */
@@ -188,22 +212,9 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.6rem;
-      margin-bottom: 2rem;
+      gap: 0.8rem;
+      margin-bottom: 2.2rem;
     }
-    .btn-categoria {
-      background: #ffffff;
-      color: #334155;
-      border: 1px solid #cbd5e1;
-      padding: 0.5rem 1.2rem;
-      border-radius: 20px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-    .btn-categoria:hover { border-color: var(--color-principal); color: var(--color-principal); }
-    .btn-categoria.activo { background: var(--color-principal); color: #ffffff; border-color: var(--color-principal); }
 
     .grid-productos {
       display: grid;
@@ -212,7 +223,7 @@
     }
     .tarjeta {
       background: var(--color-tarjeta);
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid #e2e8f0;
       box-shadow: 0 4px 6px rgba(0,0,0,0.03);
@@ -235,33 +246,24 @@
     .info p { font-size: 0.88rem; color: #64748b; margin-bottom: 1rem; flex-grow: 1; line-height: 1.4; }
     .precio-fila { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 0.8rem; border-top: 1px solid #f1f5f9; }
     .precio { font-size: 1.25rem; font-weight: 800; color: #0f172a; }
-    .btn-agregar {
-      background: var(--color-principal);
-      color: white;
-      border: none;
-      padding: 0.55rem 1rem;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
+    .btn-agregar-neon {
+      padding: 0.45rem 1.15rem;
+      font-size: 0.85rem;
     }
-    .btn-agregar:hover { background: var(--color-hover); }
 
     /* Controles Admin en cada tarjeta */
     .controles-tarjeta-admin {
-      display: flex; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1;
+      display: flex; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1;
     }
-    .btn-editar-prod, .btn-borrar-prod {
-      flex: 1; padding: 0.4rem; border: none; border-radius: 5px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    .controles-tarjeta-admin button {
+      flex: 1; padding: 0.4rem 0.6rem; font-size: 0.8rem;
     }
-    .btn-editar-prod { background: #e0e7ff; color: #1d4ed8; }
-    .btn-borrar-prod { background: #fee2e2; color: #b91c1c; }
 
     .sin-resultados { grid-column: 1 / -1; text-align: center; padding: 3rem; color: #64748b; font-size: 1.1rem; }
 
     /* Modales */
     .modal-fondo {
-      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); justify-content: flex-end; z-index: 200;
+      display: none; position: fixed; inset: 0; background: rgba(9, 13, 22, 0.7); justify-content: flex-end; z-index: 200;
     }
     .modal-fondo.activo { display: flex; }
     .modal-centrado { justify-content: center; align-items: center; padding: 1rem; }
@@ -273,7 +275,7 @@
     }
     .form-grupo { margin-bottom: 1rem; }
     .form-grupo label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
-    .form-grupo input, .form-grupo textarea { width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; }
+    .form-grupo input, .form-grupo textarea { width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
     .zona-subida { border: 2px dashed #cbd5e1; border-radius: 8px; padding: 1rem; text-align: center; background: #f8fafc; cursor: pointer; }
     .vista-previa-img { width: 100%; max-height: 160px; object-fit: cover; border-radius: 6px; margin-top: 0.8rem; display: none; }
     .vista-previa-img.visible { display: block; }
@@ -282,32 +284,22 @@
     .cerrar { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
     .lista-carrito { flex-grow: 1; overflow-y: auto; margin: 1rem 0; }
     .item-carrito { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid #f1f5f9; }
-    .btn-eliminar { color: #ef4444; background: none; border: none; cursor: pointer; font-size: 0.85rem; }
+    .btn-eliminar { color: #ef4444; background: none; border: none; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
     .carrito-footer { border-top: 1px solid #e2e8f0; padding-top: 1rem; }
     .total-fila { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; }
-    .btn-whatsapp { width: 100%; background: #16a34a; color: white; border: none; padding: 0.9rem; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; }
-    .btn-whatsapp:hover { background: #15803d; }
+    .btn-full-neon { width: 100%; padding: 0.85rem; font-size: 1rem; }
 
-    /* Botón Flotante de Contacto / WhatsApp directo (esquina inferior derecha como en el diseño) */
+    /* Botón Flotante Neón Inferior Derecho */
     .btn-flotante-chat {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
+      padding: 0;
       border-radius: 50%;
-      background: var(--color-principal);
-      color: white;
-      border: none;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       z-index: 150;
-      transition: transform 0.2s;
     }
-    .btn-flotante-chat:hover { transform: scale(1.08); }
 
     @media (max-width: 650px) {
       header { flex-wrap: wrap; gap: 0.8rem; }
@@ -323,16 +315,15 @@
   <div class="barra-admin" id="barraAdmin">
     <span>🛠️ <strong>Modo Administrador Activo</strong></span>
     <div class="acciones-admin">
-      <button class="btn-admin-nuevo" onclick="abrirFormularioProducto()">+ Nuevo Producto</button>
-      <button class="btn-admin-exportar" onclick="exportarCodigoProductos()">📋 Copiar código actualizado</button>
-      <button class="btn-admin-salir" onclick="cerrarModoAdmin()">Salir</button>
+      <button class="btn-neon-cian" onclick="abrirFormularioProducto()">+ Nuevo Producto</button>
+      <button class="btn-neon-purpura" onclick="exportarCodigoProductos()">📋 Copiar código</button>
+      <button class="btn-neon-cian" style="border-color: #ef4444; box-shadow: 0 0 10px rgba(239,68,68,0.4);" onclick="cerrarModoAdmin()">Salir</button>
     </div>
   </div>
 
-  <!-- ENCABEZADO (LOGO + BUSCADOR + PERFIL / CARRITO) -->
+  <!-- ENCABEZADO -->
   <header>
     <a href="#" class="marca-header">
-      <!-- Isotipo Sundered pequeño -->
       <svg width="32" height="36" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
         <polygon points="56,8 22,30 22,62 52,74 52,52 38,44 56,32" fill="#1d4ed8"/>
         <polygon points="56,8 56,32 38,44 22,30" fill="#0ea5e9"/>
@@ -351,15 +342,14 @@
     </div>
 
     <div class="acciones-header">
-      <!-- El icono de usuario abre el Modo Administrador secreto -->
-      <button class="btn-icono-header" onclick="accederAdmin()" title="Acceso Administrador">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button class="btn-neon-cian btn-perfil-neon" onclick="accederAdmin()" title="Acceso Administrador">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
           <circle cx="12" cy="7" r="4"></circle>
         </svg>
       </button>
-      <button class="btn-icono-header" onclick="toggleCarrito()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button class="btn-neon-purpura btn-carrito-neon" onclick="toggleCarrito()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2">
           <circle cx="9" cy="21" r="1"></circle>
           <circle cx="20" cy="21" r="1"></circle>
           <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
@@ -369,10 +359,9 @@
     </div>
   </header>
 
-  <!-- BANNER PRINCIPAL CON FONDO DEGRADADO AZUL A NEGRO Y TARJETA DEL LOGO -->
+  <!-- BANNER PRINCIPAL -->
   <section class="hero-sundered">
     <div class="tarjeta-logo-hero">
-      <!-- Isotipo Cristal Fragmentado Sundered -->
       <svg width="130" height="150" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="gradAzul1" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -386,14 +375,11 @@
             <stop offset="100%" stop-color="#091326"/>
           </linearGradient>
         </defs>
-        <!-- Mitad Izquierda Fragmentada -->
         <polygon points="56,6 20,30 20,64 52,78 52,54 36,45 56,32" fill="url(#gradAzul1)"/>
         <polygon points="56,6 56,32 36,45 20,30" fill="#7dd3fc" fill-opacity="0.5"/>
         <polygon points="20,84 54,98 54,136 20,112" fill="url(#gradAzul2)"/>
         <polygon points="20,84 40,78 54,98" fill="#38bdf8"/>
-        <!-- Grieta central -->
         <polygon points="56,22 46,46 55,66 48,88 56,120 58,86 50,65 59,45" fill="#ffffff"/>
-        <!-- Mitad Derecha Fragmentada -->
         <polygon points="64,16 100,38 100,60 76,48 64,58" fill="url(#gradAzul2)"/>
         <polygon points="100,38 76,48 100,60" fill="#38bdf8" fill-opacity="0.6"/>
         <polygon points="64,66 100,78 100,114 62,136 62,110 82,96 64,86" fill="url(#gradAzul1)"/>
@@ -403,7 +389,7 @@
     </div>
 
     <p class="subtitulo-hero">Online Store</p>
-    <a href="#seccion-productos" class="btn-shop-now">SHOP NOW</a>
+    <a href="#seccion-productos" class="btn-neon-cian btn-shop-now">SHOP NOW</a>
   </section>
 
   <!-- CATÁLOGO DE PRODUCTOS -->
@@ -412,9 +398,9 @@
     <div class="grid-productos" id="catalogo"></div>
   </main>
 
-  <!-- BOTÓN FLOTANTE INFERIOR DERECHO (CONTACTO WHATSAPP DIRECTO) -->
-  <button class="btn-flotante-chat" onclick="abrirWhatsAppDirecto()" title="Contáctanos por WhatsApp">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+  <!-- BOTÓN FLOTANTE NEÓN INFERIOR DERECHO -->
+  <button class="btn-neon-cian btn-flotante-chat" onclick="abrirWhatsAppDirecto()" title="Contáctanos por WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#38bdf8">
       <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
     </svg>
   </button>
@@ -434,7 +420,7 @@
         </div>
         <div class="form-grupo">
           <label>Categoría *</label>
-          <input type="text" id="prodCategoria" required placeholder="Ej. Ropa, Electrónica, Calzado...">
+          <input type="text" id="prodCategoria" required placeholder="Ej. Calzado, Electrónica, Accesorios...">
         </div>
         <div class="form-grupo">
           <label>Precio ($) *</label>
@@ -452,7 +438,7 @@
             <img id="vistaPrevia" class="vista-previa-img" alt="Vista previa">
           </div>
         </div>
-        <button type="submit" class="btn-whatsapp" style="background: var(--color-principal);">
+        <button type="submit" class="btn-neon-cian btn-full-neon">
           Guardar Producto
         </button>
       </form>
@@ -472,7 +458,7 @@
           <span>Total:</span>
           <span id="totalPrecio">$0.00</span>
         </div>
-        <button class="btn-whatsapp" onclick="enviarPedidoWhatsApp()">
+        <button class="btn-neon-cian btn-full-neon" onclick="enviarPedidoWhatsApp()">
           Finalizar pedido por WhatsApp
         </button>
       </div>
@@ -480,17 +466,9 @@
   </div>
 
   <script>
-    /* =================================================================
-       EDITABLE: CONFIGURACIÓN DE TU TIENDA
-       ================================================================= */
-    
-    // 1. Cambia este número por tu WhatsApp (con código de país, sin el símbolo +)
     const TELEFONO_WHATSAPP = "5213300000000"; 
-
-    // 2. Contraseña para entrar al Modo Administrador (al tocar el icono de usuario arriba a la derecha)
     const CLAVE_ADMIN = "admin123";
 
-    // 3. Lista base de productos
     const PRODUCTOS_INICIALES = [
       {
         id: 1,
@@ -526,9 +504,6 @@
       }
     ];
 
-    /* =================================================================
-       LÓGICA DE LA TIENDA Y MODO ADMINISTRADOR
-       ================================================================= */
     let productos = JSON.parse(localStorage.getItem("tienda_productos")) || PRODUCTOS_INICIALES;
     let carrito = [];
     let categoriaActual = "Todas";
@@ -676,11 +651,15 @@
 
       if (!categoriasUnicas.includes(categoriaActual)) categoriaActual = "Todas";
 
-      contenedor.innerHTML = categoriasUnicas.map(cat => `
-        <button class="btn-categoria ${cat === categoriaActual ? 'activo' : ''}" onclick="seleccionarCategoria('${cat}')">
-          ${cat}
-        </button>
-      `).join("");
+      contenedor.innerHTML = categoriasUnicas.map((cat, idx) => {
+        const esActiva = cat === categoriaActual;
+        const claseBoton = esActiva ? 'btn-neon-purpura activo' : (idx % 2 === 0 ? 'btn-neon-cian' : 'btn-neon-purpura');
+        return `
+          <button class="${claseBoton}" onclick="seleccionarCategoria('${cat}')">
+            ${cat}
+          </button>
+        `;
+      }).join("");
     }
 
     function seleccionarCategoria(categoria) {
@@ -716,12 +695,12 @@
             <p>${prod.descripcion}</p>
             <div class="precio-fila">
               <span class="precio">$${prod.precio.toFixed(2)}</span>
-              <button class="btn-agregar" onclick="agregarAlCarrito(${prod.id})">Agregar</button>
+              <button class="btn-neon-cian btn-agregar-neon" onclick="agregarAlCarrito(${prod.id})">Agregar</button>
             </div>
             ${esAdmin ? `
               <div class="controles-tarjeta-admin">
-                <button class="btn-editar-prod" onclick="abrirFormularioProducto(${prod.id})">✏️ Editar</button>
-                <button class="btn-borrar-prod" onclick="borrarProducto(${prod.id})">🗑️ Borrar</button>
+                <button class="btn-neon-cian" onclick="abrirFormularioProducto(${prod.id})">✏️ Editar</button>
+                <button class="btn-neon-purpura" onclick="borrarProducto(${prod.id})">🗑️ Borrar</button>
               </div>
             ` : ''}
           </div>
