@@ -622,4 +622,599 @@
           `,
           // 4. Básquetbol Hardwood Franja Horizontal en Pecho + Tipografía Hoops
           `
-            <path d="M122,56 L138,56 L160,80 L182,56 L198,56 L210,120 L210,254 L1
+            <path d="M122,56 L138,56 L160,80 L182,56 L198,56 L210,120 L210,254 L110,254 L110,120 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.5"/>
+            <rect x="111" y="118" width="98" height="26" fill="${p.acento}"/>
+            <text x="160" y="136" text-anchor="middle" fill="${p.tela}" font-weight="900" font-size="14" letter-spacing="2">HOOPS</text>
+            <text x="160" y="192" text-anchor="middle" fill="${p.trazo}" font-weight="900" font-size="36">07</text>
+          `,
+          // 5. Fútbol Americano Hombreras Reforzadas + Franjas en Mangas + Número Grande
+          `
+            <path d="M100,72 L138,56 L182,56 L220,72 L254,124 L224,142 L206,116 L206,254 L114,254 L114,116 L96,142 L66,124 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.5"/>
+            <path d="M102,88 L134,110 M218,88 L186,110" stroke="${p.acento}" stroke-width="6"/>
+            <text x="160" y="182" text-anchor="middle" fill="${p.trazo}" font-weight="900" font-size="44">88</text>
+          `,
+          // 6. Béisbol Mangas Raglán Bicolor + Botonadura Frontal
+          `
+            <path d="M104,74 L138,56 L182,56 L216,74 L250,126 L220,144 L204,116 L204,254 L116,254 L116,116 L100,144 L70,126 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <path d="M104,74 L138,56 L116,116 L100,144 L70,126 Z" fill="${p.acento}"/>
+            <path d="M216,74 L182,56 L204,116 L220,144 L250,126 Z" fill="${p.acento}"/>
+            <line x1="160" y1="68" x2="160" y2="254" stroke="${p.trazo}" stroke-width="2"/>
+            <circle cx="160" cy="95" r="2" fill="${p.trazo}"/><circle cx="160" cy="125" r="2" fill="${p.trazo}"/><circle cx="160" cy="155" r="2" fill="${p.trazo}"/>
+          `,
+          // 7. Tenis Court Franja Geométrica en Pecho
+          `
+            <path d="M104,74 L138,56 L182,56 L216,74 L250,126 L220,144 L204,116 L204,254 L116,254 L116,116 L100,144 L70,126 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <rect x="116" y="112" width="88" height="12" fill="${p.acento}"/>
+            <rect x="116" y="128" width="88" height="5" fill="${p.trazo}"/>
+            <path d="M138,56 Q160,74 182,56" fill="none" stroke="${p.acento}" stroke-width="4"/>
+          `,
+          // 8. Ciclismo Aero Cremallera Frontal + Paneles Laterales
+          `
+            <path d="M106,72 L140,56 L180,56 L214,72 L248,122 L222,138 L202,112 L198,254 L122,254 L118,112 L98,138 L72,122 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <line x1="160" y1="66" x2="160" y2="165" stroke="${p.acento}" stroke-width="3"/>
+            <polygon points="118,112 134,135 130,254 122,254" fill="${p.acento}"/>
+            <polygon points="202,112 186,135 190,254 198,254" fill="${p.acento}"/>
+          `,
+          // 9. Motorsport / Fórmula Racing Chequered & Stripes
+          `
+            <path d="M104,74 L138,56 L182,56 L216,74 L250,126 L220,144 L204,116 L204,254 L116,254 L116,116 L100,144 L70,126 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <rect x="136" y="64" width="10" height="190" fill="${p.acento}"/>
+            <rect x="150" y="66" width="4" height="188" fill="${p.trazo}"/>
+            <rect x="172" y="106" width="20" height="12" fill="${p.acento}"/>
+          `,
+          // 10. Atletismo Running Singlet (Camiseta de Maratón)
+          `
+            <path d="M126,56 L138,56 L160,82 L182,56 L194,56 L206,118 L206,254 L114,254 L114,118 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <path d="M114,155 L160,180 L206,155" fill="none" stroke="${p.acento}" stroke-width="5"/>
+            <path d="M114,170 L160,195 L206,170" fill="none" stroke="${p.trazo}" stroke-width="2.5"/>
+          `
+        ];
+        silueta = deportes10[idx];
+
+      } else if (categoria === "Formales") {
+        // 10 POLOS FORMALES CON DISEÑOS ÚNICOS (SOLAPAS, BOTONES, RIBETES, MANGA LARGA, QUARTER-ZIP, ETC.)
+        const polos10 = [
+          // 1. Polo Piqué Clásica 2 Botones
+          `
+            <path d="M104,74 L138,56 L182,56 L216,74 L250,126 L220,144 L204,116 L204,254 L116,254 L116,116 L100,144 L70,126 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <polygon points="138,56 160,72 142,84 130,66" fill="${p.acento}" stroke="${p.trazo}" stroke-width="1.5"/>
+            <polygon points="182,56 160,72 178,84 190,66" fill="${p.acento}" stroke="${p.trazo}" stroke-width="1.5"/>
+            <rect x="155" y="72" width="10" height="40" fill="${p.tela}" stroke="${p.trazo}" stroke-width="1.5"/>
+            <circle cx="160" cy="85" r="2.2" fill="${p.trazo}"/><circle cx="160" cy="102" r="2.2" fill="${p.trazo}"/>
+          `,
+          // 2. Polo Mercerizada con Bolsillo Sastre
+          `
+            <path d="M104,74 L138,56 L182,56 L216,74 L250,126 L220,144 L204,116 L204,254 L116,254 L116,116 L100,144 L70,126 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <polygon points="138,56 160,72 142,84 130,66" fill="${p.tela}" stroke="${p.trazo}" stroke-width="1.8"/>
+            <polygon points="182,56 160,72 178,84 190,66" fill="${p.tela}" stroke="${p.trazo}" stroke-width="1.8"/>
+            <rect x="155" y="72" width="10" height="42" fill="${p.acento}"/>
+            <rect x="172" y="114" width="18" height="20" rx="2" fill="none" stroke="${p.trazo}" stroke-width="1.5"/>
+          `,
+          // 3. Polo Tapeta Oculta Minimalista
+          `
+            <path d="M104,74 L138,56 L182,56 L216,74 L250,126 L220,144 L204,116 L204,254 L116,254 L116,116 L100,144 L70,126 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <polygon points="138,56 160,74 142,86 130,66" fill="${p.acento}"/>
+            <polygon points="182,56 160,74 178,86 190,66" fill="${p.acento}"/>
+            <line x1="160" y1="74" x2="160" y2="116" stroke="${p.trazo}" stroke-width="2"/>
+          `,
+          // 4. Polo Manga Larga Ejecutiva con Puños
+          `
+            <path d="M104,74 L138,56 L182,56 L216,74 L252,216 L232,222 L204,122 L204,254 L116,254 L116,122 L88,222 L68,216 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <polygon points="138,56 160,72 142,84 130,66" fill="${p.acento}" stroke="${p.trazo}" stroke-width="1.5"/>
+            <polygon points="182,56 160,72 178,84 190,66" fill="${p.acento}" stroke="${p.trazo}" stroke-width="1.5"/>
+            <rect x="155" y="72" width="10" height="40" fill="${p.tela}" stroke="${p.trazo}" stroke-width="1.5"/>
+            <circle cx="160" cy="86" r="2" fill="${p.trazo}"/><circle cx="160" cy="102" r="2" fill="${p.trazo}"/>
+            <line x1="70" y1="206" x2="90" y2="212" stroke="${p.acento}" stroke-width="4"/>
+            <line x1="250" y1="206" x2="230" y2="212" stroke="${p.acento}" stroke-width="4"/>
+          `,
+          // 5. Polo Ribete Bicolor en Cuello y Bocamangas
+          `
+            <path d="M104,74 L138,56 L182,56 L216,74 L250,126 L220,144 L204,116 L204,254 L116,254 L116,116 L100,144 L70,126 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <polygon points="138,56 160,72 142,84 130,66" fill="${p.tela}" stroke="${p.acento}" stroke-width="2.5"/>
+            <polygon points="182,56 160,72 178,84 190,66" fill="${p.tela}" stroke="${p.acento}" stroke-width="2.5"/>
+            <line x1="72" y1="123" x2="101" y2="141" stroke="${p.acento}" stroke-width="3.5"/>
+            <line x1="248" y1="123" x2="219" y2="141" stroke="${p.acento}" stroke-width="3.5"/>
+            <circle cx="160" cy="86" r="2.2" fill="${p.acento}"/><circle cx="160" cy="102" r="2.2" fill="${p.acento}"/>
+          `,
+          // 6. Polo Cuello Mao Mandarín
+          `
+            <path d="M104,74 L138,56 L182,56 L216,74 L250,126 L220,144 L204,116 L204,254 L116,254 L116,116 L100,144 L70,126 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <path d="M138,56 Q160,68 182,56" fill="none" stroke="${p.acento}" stroke-width="6"/>
+            <rect x="155" y="64" width="10" height="48" fill="${p.tela}" stroke="${p.trazo}" stroke-width="1.5"/>
+            <circle cx="160" cy="76" r="2" fill="${p.trazo}"/><circle cx="160" cy="90" r="2" fill="${p.trazo}"/><circle cx="160" cy="104" r="2" fill="${p.trazo}"/>
+          `,
+          // 7. Polo Cuello Abierto Resort Sin Botones
+          `
+            <path d="M104,74 L138,56 L182,56 L216,74 L250,126 L220,144 L204,116 L204,254 L116,254 L116,116 L100,144 L70,126 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <polygon points="138,56 160,92 140,86 128,66" fill="${p.acento}" stroke="${p.trazo}" stroke-width="1.5"/>
+            <polygon points="182,56 160,92 180,86 192,66" fill="${p.acento}" stroke="${p.trazo}" stroke-width="1.5"/>
+            <polygon points="146,56 160,92 174,56" fill="${p.fondo2}"/>
+          `,
+          // 8. Polo Quarter-Zip Cierre Metálico
+          `
+            <path d="M104,74 L138,56 L182,56 L216,74 L250,126 L220,144 L204,116 L204,254 L116,254 L116,116 L100,144 L70,126 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <polygon points="138,56 160,72 142,84 130,66" fill="${p.acento}"/>
+            <polygon points="182,56 160,72 178,84 190,66" fill="${p.acento}"/>
+            <line x1="160" y1="72" x2="160" y2="122" stroke="${p.trazo}" stroke-width="3" stroke-dasharray="2,2"/>
+            <rect x="157" y="92" width="6" height="10" rx="1" fill="${p.acento}"/>
+          `,
+          // 9. Polo Panel Frontal Contrastado
+          `
+            <path d="M104,74 L138,56 L182,56 L216,74 L250,126 L220,144 L204,116 L204,254 L116,254 L116,116 L100,144 L70,126 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <rect x="116" y="106" width="88" height="32" fill="${p.acento}" opacity="0.25"/>
+            <polygon points="138,56 160,72 142,84 130,66" fill="${p.acento}"/>
+            <polygon points="182,56 160,72 178,84 190,66" fill="${p.acento}"/>
+            <circle cx="160" cy="86" r="2.2" fill="${p.trazo}"/><circle cx="160" cy="100" r="2.2" fill="${p.trazo}"/>
+          `,
+          // 10. Polo Sastre Emblema Bordado Pecho
+          `
+            <path d="M104,74 L138,56 L182,56 L216,74 L250,126 L220,144 L204,116 L204,254 L116,254 L116,116 L100,144 L70,126 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <polygon points="138,56 160,72 142,84 130,66" fill="${p.tela}" stroke="${p.trazo}" stroke-width="1.8"/>
+            <polygon points="182,56 160,72 178,84 190,66" fill="${p.tela}" stroke="${p.trazo}" stroke-width="1.8"/>
+            <circle cx="160" cy="86" r="2.2" fill="${p.trazo}"/><circle cx="160" cy="102" r="2.2" fill="${p.trazo}"/>
+            <polygon points="180,112 186,118 180,124 174,118" fill="${p.acento}"/>
+          `
+        ];
+        silueta = polos10[idx];
+
+      } else if (categoria === "Oversize") {
+        // 10 CORTES OVERSIZE DISTINTOS
+        silueta = `
+          <path d="M92,72 L138,54 L182,54 L228,72 L268,142 L232,162 L212,130 L212,258 L108,258 L108,130 L88,162 L52,142 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.5"/>
+          <line x1="108" y1="102" x2="108" y2="130" stroke="${p.trazo}" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <line x1="212" y1="102" x2="212" y2="130" stroke="${p.trazo}" stroke-width="1.5" stroke-dasharray="3,3"/>
+        `;
+        cuello = `<path d="M136,54 Q160,76 184,54" fill="none" stroke="${p.trazo}" stroke-width="6"/>`;
+        arte = `
+          ${idx % 2 === 0 ? `<rect x="170" y="115" width="22" height="24" fill="none" stroke="${p.trazo}" stroke-width="1.8"/>` : ''}
+          ${idx % 3 === 0 ? `<line x1="160" y1="74" x2="160" y2="258" stroke="${p.trazo}" stroke-width="1.2" stroke-dasharray="5,4" opacity="0.6"/>` : ''}
+          <rect x="114" y="242" width="18" height="8" fill="${p.acento}"/>
+        `;
+
+      } else if (categoria === "Básicas") {
+        // 10 BÁSICAS DISTINTAS
+        silueta = `
+          <path d="M102,74 L138,56 L182,56 L218,74 L252,128 L222,146 L204,116 L204,254 L116,254 L116,116 L98,146 L68,128 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+        `;
+        cuello = `<path d="M138,56 Q160,76 182,56" fill="none" stroke="${p.trazo}" stroke-width="4.5"/>`;
+        arte = `
+          ${idx % 3 === 0 ? `<rect x="173" y="112" width="16" height="18" rx="1" fill="none" stroke="${p.trazo}" stroke-width="1.3"/>` : ''}
+          <line x1="116" y1="246" x2="204" y2="246" stroke="${p.trazo}" stroke-width="1.2" opacity="0.4"/>
+          <circle cx="160" cy="68" r="1.8" fill="${p.acento}"/>
+        `;
+
+      } else {
+        // 10 GRÁFICAS CON ILUSTRACIONES COMPLETAMENTE DIFERENTES
+        silueta = `
+          <path d="M102,74 L138,56 L182,56 L218,74 L252,128 L222,146 L204,116 L204,254 L116,254 L116,116 L98,146 L68,128 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+        `;
+        cuello = `<path d="M138,56 Q160,76 182,56" fill="none" stroke="${p.trazo}" stroke-width="4.5"/>`;
+        const graficos10 = [
+          `<polygon points="160,115 130,175 190,175" fill="none" stroke="${p.acento}" stroke-width="3"/><polygon points="160,130 142,168 178,168" fill="${p.trazo}" opacity="0.7"/>`,
+          `<rect x="132" y="118" width="56" height="56" fill="none" stroke="${p.trazo}" stroke-width="2.5"/><rect x="142" y="128" width="36" height="36" fill="none" stroke="${p.acento}" stroke-width="2.5"/><circle cx="160" cy="146" r="8" fill="${p.trazo}"/>`,
+          `<line x1="116" y1="130" x2="204" y2="130" stroke="${p.acento}" stroke-width="6"/><line x1="116" y1="146" x2="204" y2="146" stroke="${p.trazo}" stroke-width="4"/><line x1="116" y1="162" x2="204" y2="162" stroke="${p.acento}" stroke-width="6"/>`,
+          `<text x="160" y="142" text-anchor="middle" fill="${p.acento}" font-family="monospace" font-weight="900" font-size="18" letter-spacing="3">SNDR</text><text x="160" y="164" text-anchor="middle" fill="${p.trazo}" font-family="monospace" font-weight="700" font-size="13" letter-spacing="4">2026</text>`,
+          `<circle cx="160" cy="145" r="28" fill="${p.acento}" opacity="0.85"/><line x1="126" y1="145" x2="194" y2="145" stroke="${p.tela}" stroke-width="4"/><line x1="126" y1="155" x2="194" y2="155" stroke="${p.tela}" stroke-width="3"/>`,
+          `<path d="M126,135 Q143,115 160,135 T194,135" fill="none" stroke="${p.trazo}" stroke-width="3"/><path d="M126,152 Q143,132 160,152 T194,152" fill="none" stroke="${p.acento}" stroke-width="3"/><path d="M126,169 Q143,149 160,169 T194,169" fill="none" stroke="${p.trazo}" stroke-width="3"/>`,
+          `<polygon points="158,116 140,132 140,148 158,154 158,140 148,136" fill="${p.acento}"/><polygon points="162,144 180,152 180,170 162,182 162,168 172,162" fill="${p.trazo}"/>`,
+          `<rect x="134" y="120" width="8" height="60" fill="${p.trazo}"/><rect x="148" y="120" width="4" height="60" fill="${p.acento}"/><rect x="158" y="120" width="12" height="60" fill="${p.trazo}"/><rect x="176" y="120" width="6" height="60" fill="${p.acento}"/>`,
+          `<circle cx="160" cy="148" r="14" fill="${p.acento}"/><ellipse cx="160" cy="148" rx="34" ry="10" transform="rotate(-25 160 148)" fill="none" stroke="${p.trazo}" stroke-width="2.2"/>`,
+          `<polygon points="160,118 184,132 184,160 160,174 136,160 136,132" fill="none" stroke="${p.trazo}" stroke-width="3"/><text x="160" y="151" text-anchor="middle" fill="${p.acento}" font-weight="900" font-size="16">S</text>`
+        ];
+        arte = graficos10[idx];
+      }
+
+      const codigoTexto = `#${String(id).padStart(3, "0")}`;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="600" height="600">
+          <defs>
+            <linearGradient id="bg${id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${p.fondo1}"/>
+              <stop offset="100%" stop-color="${p.fondo2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="320" fill="url(#bg${id})"/>
+          <circle cx="160" cy="155" r="105" fill="${p.acento}" opacity="0.08"/>
+          ${silueta}
+          ${cuello}
+          ${arte}
+          <text x="160" y="294" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10" letter-spacing="2">SUNDERED ARCHIVE ${codigoTexto}</text>
+        </svg>
+      `;
+
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg.trim());
+    }
+
+    // =========================================================================
+    // 50 MODELOS ÚNICOS (10 POR CATEGORÍA)
+    // =========================================================================
+    const CATALOGO_50_UNICO = [
+      // ==================== 1. DEPORTIVAS — DEPORTES (10 DISEÑOS) ====================
+      { categoria: "Deportivas", nombre: "Jersey Fútbol Pro Franjas #10", precio: 640, descripcion: "Jersey técnico de fútbol con franjas verticales respirables, cuello en V y dorsal 10." },
+      { categoria: "Deportivas", nombre: "Jersey Básquetbol Hardwood #23", precio: 660, descripcion: "Camiseta sin mangas de básquetbol en malla perforada ligera con ribetes laterales." },
+      { categoria: "Deportivas", nombre: "Jersey Fútbol Banda Cruzada", precio: 630, descripcion: "Diseño clásico futbolero con franja diagonal en pecho y tela Dry-Fit de secado rápido." },
+      { categoria: "Deportivas", nombre: "Jersey Básquetbol Hoops Edition #07", precio: 650, descripcion: "Corte profesional de duela con franja central contrastada y sisas amplias." },
+      { categoria: "Deportivas", nombre: "Jersey Fútbol Americano Gridiron #88", precio: 720, descripcion: "Tejido reforzado en hombros de alto impacto con números frontales de malla." },
+      { categoria: "Deportivas", nombre: "Jersey Béisbol Raglán Abotonado", precio: 680, descripcion: "Mangas raglán en contraste y botonadura frontal completa estilo diamante." },
+      { categoria: "Deportivas", nombre: "Playera Tenis Grand Slam Court", precio: 590, descripcion: "Elasticidad en 4 direcciones para saques explosivos con franja geométrica." },
+      { categoria: "Deportivas", nombre: "Jersey Ciclismo Aero Tour", precio: 670, descripcion: "Cremallera frontal ventilada y paneles laterales aerodinámicos." },
+      { categoria: "Deportivas", nombre: "Playera Motorsport Paddock Racing", precio: 650, descripcion: "Inspirada en escuderías de pista con franjas de velocidad y escudo técnico." },
+      { categoria: "Deportivas", nombre: "Singlet Atletismo Maratón Pro", precio: 540, descripcion: "Camiseta ultraligera de pista y fondo sin costuras que evita rozaduras." },
+
+      // ==================== 2. FORMALES — POLOS (10 DISEÑOS) ====================
+      { categoria: "Formales", nombre: "Polo Regent Piqué Clásica", precio: 690, descripcion: "Tejido piqué de doble trama con cuello acanalado indeformable y 2 botones de nácar." },
+      { categoria: "Formales", nombre: "Polo Savile Mercerizada Bolsillo", precio: 740, descripcion: "Algodón mercerizado de brillo sedoso con bolsillo sastre discreto en el pecho." },
+      { categoria: "Formales", nombre: "Polo Mayfair Tapeta Oculta", precio: 710, descripcion: "Diseño ejecutivo minimalista sin botones visibles y corte sastre entallado." },
+      { categoria: "Formales", nombre: "Polo Kensington Manga Larga", precio: 790, descripcion: "Punto fino de algodón peinado con puños sastre y cuello estructurado." },
+      { categoria: "Formales", nombre: "Polo Oxford Ribete Bicolor", precio: 700, descripcion: "Finas líneas contrastadas en el filo del cuello y bocamangas con ajuste slim." },
+      { categoria: "Formales", nombre: "Polo Mandarin Cuello Mao", precio: 680, descripcion: "Cuello mao limpio sin solapas con tapeta estrecha de 3 botones." },
+      { categoria: "Formales", nombre: "Polo Riviera Cuello Abierto", precio: 720, descripcion: "Cuello camisero abierto estilo italiano sin botones para eventos de día." },
+      { categoria: "Formales", nombre: "Polo Bond Quarter-Zip", precio: 760, descripcion: "Cierre metálico discreto tono sobre tono en lugar de botonadura tradicional." },
+      { categoria: "Formales", nombre: "Polo Milan Franja Sastre", precio: 740, descripcion: "Tejido interlock satinado con banda tonal en el pecho para vestir con blazer." },
+      { categoria: "Formales", nombre: "Polo St. James Emblema Bordado", precio: 750, descripcion: "Fibra larga egipcia con micro-emblema geométrico bordado en el pecho." },
+
+      // ==================== 3. OVERSIZE (10 DISEÑOS) ====================
+      { categoria: "Oversize", nombre: "Monolith Boxy 300g Heavy", precio: 620, descripcion: "Corte cuadrado arquitectónico, hombros caídos y cuello grueso de 3.2 cm." },
+      { categoria: "Oversize", nombre: "Brutalist Drop-Shoulder Tee", precio: 650, descripcion: "Algodón cardado extra grueso de caída rígida con costuras dobles." },
+      { categoria: "Oversize", nombre: "Cipher Acid-Wash Vintage", precio: 690, descripcion: "Lavado mineral artesanal pieza por pieza con efecto desgastado único." },
+      { categoria: "Oversize", nombre: "Drape Elbow-Sleeve Oversize", precio: 610, descripcion: "Mangas amplias que llegan al codo con cuerpo holgado pre-encogido." },
+      { categoria: "Oversize", nombre: "Concrete Skate-Fit Triple Stitch", precio: 630, descripcion: "Triple costura reforzada en hombros y sisas diseñada para uso rudo." },
+      { categoria: "Oversize", nombre: "Pillar High-Mock Neck Tee", precio: 660, descripcion: "Cuello elevado tipo mock-neck de 4 cm con silueta relajada." },
+      { categoria: "Oversize", nombre: "Horizon Cropped Boxy Cut", precio: 620, descripcion: "Largo recortado a la altura del cinturón con amplitud lateral marcada." },
+      { categoria: "Oversize", nombre: "Obsidian Pigment-Dyed Tee", precio: 690, descripcion: "Teñido con pigmentos minerales que envejecen con carácter tras cada lavado." },
+      { categoria: "Oversize", nombre: "Utility Pocket Gusset Oversize", precio: 670, descripcion: "Bolsillo cargo con fuelle tridimensional en el pecho." },
+      { categoria: "Oversize", nombre: "Archive 320g Ultra-Heavy", precio: 720, descripcion: "Nuestro gramaje máximo de 320g para una caída pesada de alta gama." },
+
+      // ==================== 4. BÁSICAS (10 DISEÑOS) ====================
+      { categoria: "Básicas", nombre: "Foundation 100% Combed Cotton", precio: 420, descripcion: "Corte regular equilibrado en algodón peinado de 200g sin transparencias." },
+      { categoria: "Básicas", nombre: "Essential Crewneck 210g", precio: 440, descripcion: "Cuello redondo clásico con cinta de refuerzo interna de hombro a hombro." },
+      { categoria: "Básicas", nombre: "Everyday Melange Jersey", precio: 430, descripcion: "Hilado jaspeado suave de punto ligero para uso diario." },
+      { categoria: "Básicas", nombre: "PureForm Tagless Regular", precio: 450, descripcion: "Etiqueta serigrafiada en interior para cero roce y costuras limpias." },
+      { categoria: "Básicas", nombre: "Pocket-Detail Classic Tee", precio: 470, descripcion: "Bolsillo frontal minimalista con corte ligeramente entallado en torso." },
+      { categoria: "Básicas", nombre: "EcoWeave Organic Cotton", precio: 490, descripcion: "Algodón orgánico certificado con lavado enzimático ultrasuave." },
+      { categoria: "Básicas", nombre: "RibLock Collar Everyday", precio: 430, descripcion: "Cuello acanalado con 5% elastano para mantener su ajuste original." },
+      { categoria: "Básicas", nombre: "Breeze 175g Summer Cotton", precio: 430, descripcion: "Tejido ligero transpirable diseñado para máxima frescura diaria." },
+      { categoria: "Básicas", nombre: "MidWeight 230g Supima", precio: 470, descripcion: "Grosor intermedio premium que aporta estructura sin perder suavidad." },
+      { categoria: "Básicas", nombre: "EnzymeWash Heritage Basic", precio: 450, descripcion: "Suavidad inmediata desde el primer uso con corte atemporal." },
+
+      // ==================== 5. GRÁFICAS (10 DISEÑOS) ====================
+      { categoria: "Gráficas", nombre: "Kinetic Street-Art Triangle", precio: 620, descripcion: "Serigrafía frontal geométrica triangular en tintas plastisol de alta densidad." },
+      { categoria: "Gráficas", nombre: "Monogram Square Geometry", precio: 650, descripcion: "Composición concéntrica cuadrada en pecho con acabado mate." },
+      { categoria: "Gráficas", nombre: "Yarn-Dyed Retro Stripes", precio: 590, descripcion: "Rayas horizontales contrastadas estilo archivo de los años 90." },
+      { categoria: "Gráficas", nombre: "CyberType SNDR 2026 Print", precio: 660, descripcion: "Tipografía futurista estampada en relieve tridimensional al tacto." },
+      { categoria: "Gráficas", nombre: "Solar Horizon Sunset Tee", precio: 640, descripcion: "Gráfico circular solar dividido con líneas horizontales retro." },
+      { categoria: "Gráficas", nombre: "SoundWave Abstract Lines", precio: 610, descripcion: "Ilustración de ondas fluidas impresa con tinta base agua transpirable." },
+      { categoria: "Gráficas", nombre: "Sundered Fragment Emblem Tee", precio: 680, descripcion: "Emblema geométrico fragmentado de la marca en el centro del pecho." },
+      { categoria: "Gráficas", nombre: "Noir Monolith Vertical Bars", precio: 600, descripcion: "Arte gráfico de barras verticales asimétricas de alto contraste." },
+      { categoria: "Gráficas", nombre: "Orbital Ring Minimal Print", precio: 650, descripcion: "Ilustración planetaria con anillo orbital inclinado." },
+      { categoria: "Gráficas", nombre: "HexaCrest Sundered Edition", precio: 690, descripcion: "Escudo hexagonal con inicial central en serigrafía de alta definición." }
+    ];
+
+    const PRODUCTOS_INICIALES = CATALOGO_50_UNICO.map((item, idx) => {
+      const id = idx + 1;
+      return {
+        id: id,
+        codigo: `#${String(id).padStart(3, "0")}`,
+        categoria: item.categoria,
+        nombre: item.nombre,
+        precio: item.precio,
+        descripcion: item.descripcion,
+        imagen: generarImagenDisenoUnico(id, item.categoria)
+      };
+    });
+
+    let productos = JSON.parse(localStorage.getItem("tienda_50_disenos_deportes_polos_v8")) || PRODUCTOS_INICIALES;
+    let carrito = [];
+    let categoriaActual = "Todas";
+    let esAdmin = false;
+    let imagenActualBase64 = "";
+    let limiteVisible = 25;
+
+    function guardarEnNavegador() {
+      try {
+        localStorage.setItem("tienda_50_disenos_deportes_polos_v8", JSON.stringify(productos));
+      } catch (e) {
+        alert("Memoria llena en el navegador. Usa imágenes más ligeras.");
+      }
+    }
+
+    function restaurarCatalogo50() {
+      if (confirm("¿Restaurar los 50 modelos originales (10 por categoría: Deportes, Polos Formales, Oversize, Básicas y Gráficas)?")) {
+        localStorage.removeItem("tienda_50_disenos_deportes_polos_v8");
+        productos = [...PRODUCTOS_INICIALES];
+        renderizarCategorias();
+        reiniciarYFiltrar();
+      }
+    }
+
+    function accederAdmin() {
+      if (esAdmin) return;
+      const clave = prompt("Ingresa la contraseña de administrador:");
+      if (clave === CLAVE_ADMIN) {
+        esAdmin = true;
+        document.getElementById("barraAdmin").classList.add("activa");
+        filtrarProductos();
+      } else if (clave !== null) {
+        alert("Contraseña incorrecta.");
+      }
+    }
+
+    function cerrarModoAdmin() {
+      esAdmin = false;
+      document.getElementById("barraAdmin").classList.remove("activa");
+      filtrarProductos();
+    }
+
+    function procesarImagenSubida(event) {
+      const archivo = event.target.files[0];
+      if (!archivo) return;
+
+      const lector = new FileReader();
+      lector.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxAncho = 600;
+          let ancho = img.width;
+          let alto = img.height;
+
+          if (ancho > maxAncho) {
+            alto = Math.round((alto * maxAncho) / ancho);
+            ancho = maxAncho;
+          }
+
+          canvas.width = ancho;
+          canvas.height = alto;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, ancho, alto);
+
+          imagenActualBase64 = canvas.toDataURL("image/jpeg", 0.8);
+          const preview = document.getElementById("vistaPrevia");
+          preview.src = imagenActualBase64;
+          preview.classList.add("visible");
+        };
+        img.src = e.target.result;
+      };
+      lector.readAsDataURL(archivo);
+    }
+
+    function abrirFormularioProducto(id = null) {
+      const modal = document.getElementById("modalFormulario");
+      const titulo = document.getElementById("tituloFormulario");
+      const preview = document.getElementById("vistaPrevia");
+      document.getElementById("formProducto").reset();
+
+      if (id) {
+        const prod = productos.find(p => p.id === id);
+        titulo.textContent = "Editar Prenda";
+        document.getElementById("prodId").value = prod.id;
+        document.getElementById("prodNombre").value = prod.nombre;
+        document.getElementById("prodCategoria").value = prod.categoria;
+        document.getElementById("prodPrecio").value = prod.precio;
+        document.getElementById("prodDescripcion").value = prod.descripcion;
+        
+        imagenActualBase64 = prod.imagen;
+        preview.src = prod.imagen;
+        preview.classList.add("visible");
+      } else {
+        titulo.textContent = "Nueva Prenda";
+        document.getElementById("prodId").value = "";
+        imagenActualBase64 = "";
+        preview.src = "";
+        preview.classList.remove("visible");
+      }
+
+      modal.classList.add("activo");
+    }
+
+    function cerrarFormularioProducto() {
+      document.getElementById("modalFormulario").classList.remove("activo");
+    }
+
+    function guardarProducto(event) {
+      event.preventDefault();
+      if (!imagenActualBase64) return alert("Por favor selecciona una foto para la prenda.");
+
+      const id = document.getElementById("prodId").value;
+      const nuevoProd = {
+        id: id ? Number(id) : Date.now(),
+        codigo: `#${String(productos.length + 1).padStart(3, "0")}`,
+        nombre: document.getElementById("prodNombre").value.trim(),
+        categoria: document.getElementById("prodCategoria").value.trim(),
+        precio: parseFloat(document.getElementById("prodPrecio").value),
+        descripcion: document.getElementById("prodDescripcion").value.trim(),
+        imagen: imagenActualBase64
+      };
+
+      if (id) {
+        const index = productos.findIndex(p => p.id === Number(id));
+        nuevoProd.codigo = productos[index].codigo;
+        productos[index] = nuevoProd;
+      } else {
+        productos.unshift(nuevoProd);
+      }
+
+      guardarEnNavegador();
+      cerrarFormularioProducto();
+      renderizarCategorias();
+      filtrarProductos();
+    }
+
+    function borrarProducto(id) {
+      if (confirm("¿Seguro que deseas eliminar esta prenda de la tienda?")) {
+        productos = productos.filter(p => p.id !== id);
+        guardarEnNavegador();
+        renderizarCategorias();
+        filtrarProductos();
+      }
+    }
+
+    function renderizarCategorias() {
+      const contenedor = document.getElementById("contenedorCategorias");
+      const categoriasUnicas = ["Todas", ...new Set(productos.map(p => p.categoria))];
+
+      if (!categoriasUnicas.includes(categoriaActual)) categoriaActual = "Todas";
+
+      contenedor.innerHTML = categoriasUnicas.map((cat, idx) => {
+        const cantidad = cat === "Todas" ? productos.length : productos.filter(p => p.categoria === cat).length;
+        const esActiva = cat === categoriaActual;
+        const claseBoton = esActiva ? 'btn-neon-purpura activo' : (idx % 2 === 0 ? 'btn-neon-cian' : 'btn-neon-purpura');
+        const etiqueta = cat === "Formales" ? `Formales / Polos (${cantidad})` : `${cat} (${cantidad})`;
+        return `
+          <button class="${claseBoton}" onclick="seleccionarCategoria('${cat}')">
+            ${etiqueta}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function seleccionarCategoria(categoria) {
+      categoriaActual = categoria;
+      limiteVisible = 25;
+      renderizarCategorias();
+      filtrarProductos();
+    }
+
+    function reiniciarYFiltrar() {
+      limiteVisible = 25;
+      filtrarProductos();
+    }
+
+    function cargarMasProductos() {
+      limiteVisible += 25;
+      filtrarProductos();
+    }
+
+    function filtrarProductos() {
+      const textoBusqueda = document.getElementById("buscador").value.toLowerCase().trim();
+      const filtrados = productos.filter(prod => {
+        const coincideCategoria = categoriaActual === "Todas" || prod.categoria === categoriaActual;
+        const coincideTexto = prod.nombre.toLowerCase().includes(textoBusqueda) || 
+                              prod.descripcion.toLowerCase().includes(textoBusqueda) ||
+                              (prod.codigo && prod.codigo.toLowerCase().includes(textoBusqueda));
+        return coincideCategoria && coincideTexto;
+      });
+      renderizarProductos(filtrados);
+    }
+
+    function renderizarProductos(lista) {
+      const contenedor = document.getElementById("catalogo");
+      const zonaCargarMas = document.getElementById("zonaCargarMas");
+      const textoContador = document.getElementById("textoContadorCatalogo");
+
+      if (lista.length === 0) {
+        textoContador.textContent = "";
+        zonaCargarMas.innerHTML = "";
+        contenedor.innerHTML = `<div class="sin-resultados">No se encontraron prendas que coincidan con tu búsqueda.</div>`;
+        return;
+      }
+
+      const visibles = lista.slice(0, limiteVisible);
+      textoContador.textContent = `Mostrando ${visibles.length} de ${lista.length} diseños (${categoriaActual === 'Formales' ? 'Formales / Polos' : categoriaActual})`;
+
+      contenedor.innerHTML = visibles.map(prod => `
+        <div class="tarjeta">
+          <div class="tarjeta-img-box">
+            <img src="${prod.imagen}" alt="${prod.nombre}" loading="lazy">
+            <span class="badge-clasificacion">${prod.categoria === 'Formales' ? 'Formal • Polo' : prod.categoria}</span>
+            <span class="badge-numero">${prod.codigo || '#001'}</span>
+          </div>
+          <div class="info">
+            <h3>${prod.nombre}</h3>
+            <p>${prod.descripcion}</p>
+            <div class="precio-fila">
+              <div class="precio-bloque">
+                <small>Precio</small>
+                <span class="precio">$${prod.precio.toFixed(2)}</span>
+              </div>
+              <button class="btn-neon-cian btn-agregar-neon" onclick="agregarAlCarrito(${prod.id})">+ Agregar</button>
+            </div>
+            ${esAdmin ? `
+              <div class="controles-tarjeta-admin">
+                <button class="btn-neon-cian" onclick="abrirFormularioProducto(${prod.id})">✏️ Editar</button>
+                <button class="btn-neon-purpura" onclick="borrarProducto(${prod.id})">🗑️ Borrar</button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `).join("");
+
+      if (visibles.length < lista.length) {
+        const restantes = lista.length - visibles.length;
+        zonaCargarMas.innerHTML = `
+          <button class="btn-neon-purpura" onclick="cargarMasProductos()">
+            Cargar más diseños (${restantes} disponibles)
+          </button>
+        `;
+      } else {
+        zonaCargarMas.innerHTML = "";
+      }
+    }
+
+    function agregarAlCarrito(id) {
+      const producto = productos.find(p => p.id === id);
+      const existente = carrito.find(item => item.id === id);
+      if (existente) existente.cantidad++;
+      else carrito.push({ ...producto, cantidad: 1 });
+      actualizarCarrito();
+    }
+
+    function eliminarDelCarrito(id) {
+      carrito = carrito.filter(item => item.id !== id);
+      actualizarCarrito();
+    }
+
+    function actualizarCarrito() {
+      const lista = document.getElementById("listaCarrito");
+      const contador = document.getElementById("contador");
+      const totalEl = document.getElementById("totalPrecio");
+
+      const totalArticulos = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+      const totalDinero = carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+
+      contador.textContent = totalArticulos;
+      totalEl.textContent = `$${totalDinero.toFixed(2)}`;
+
+      if (carrito.length === 0) {
+        lista.innerHTML = "<p style='color:#64748b; text-align:center; margin-top:2rem;'>Tu carrito está vacío.</p>";
+        return;
+      }
+
+      lista.innerHTML = carrito.map(item => `
+        <div class="item-carrito">
+          <div>
+            <strong>${item.nombre}</strong><br>
+            <small>$${item.precio} x ${item.cantidad}</small>
+          </div>
+          <button class="btn-eliminar" onclick="eliminarDelCarrito(${item.id})">Quitar</button>
+        </div>
+      `).join("");
+    }
+
+    function toggleCarrito() {
+      document.getElementById("modalCarrito").classList.toggle("activo");
+    }
+
+    function enviarPedidoWhatsApp() {
+      if (carrito.length === 0) return alert("Agrega al menos una prenda.");
+      let mensaje = "Hola SUNDERED, me gustaría hacer el siguiente pedido:\n\n";
+      carrito.forEach(item => {
+        mensaje += `• ${item.cantidad}x ${item.nombre} ($${item.precio * item.cantidad})\n`;
+      });
+      const total = carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
+      mensaje += `\n*Total: $${total.toFixed(2)}*`;
+
+      window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`, "_blank");
+    }
+
+    function abrirWhatsAppDirecto() {
+      const mensaje = "Hola SUNDERED, tengo una consulta sobre sus jerseys, polos y playeras.";
+      window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`, "_blank");
+    }
+
+    renderizarCategorias();
+    filtrarProductos();
+    actualizarCarrito();
+  </script>
+</body>
+</html>
