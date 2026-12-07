@@ -3,150 +3,207 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shop-Sundered</title>
+  <title>SUNDERED — Online Store</title>
   <style>
     /* =========================================
        EDITABLE: COLORES Y ESTILOS PRINCIPALES
        ========================================= */
     :root {
-      --color-principal: #2563eb;   /* Azul de botones y acentos */
-      --color-hover: #1d4ed8;       /* Color al pasar el mouse */
-      --color-fondo: #f8fafc;       /* Fondo general */
-      --color-texto: #1e293b;       /* Texto principal */
-      --color-tarjeta: #ffffff;    /* Fondo de cada producto */
+      --color-principal: #2563eb;   /* Azul vibrante del logo y botones */
+      --color-hover: #1d4ed8;       /* Azul más oscuro al pasar el mouse */
+      --color-oscuro: #0f172a;      /* Azul marino / negro profundo */
+      --color-fondo: #f8fafc;       /* Fondo claro de la sección de productos */
+      --color-texto: #0f172a;       /* Texto principal oscuro */
+      --color-tarjeta: #ffffff;    /* Fondo blanco de cada producto */
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
     body { background: var(--color-fondo); color: var(--color-texto); padding-bottom: 80px; }
 
-    /* Encabezado */
-    header {
-      background: var(--color-tarjeta);
-      padding: 1rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-    .logo { font-size: 1.5rem; font-weight: 800; color: var(--color-principal); }
-    .btn-carrito {
-      background: var(--color-principal);
-      color: white;
-      border: none;
-      padding: 0.6rem 1.2rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .btn-carrito:hover { background: var(--color-hover); }
-
-    /* Barra de Administrador */
+    /* Barra Superior de Administrador (oculta por defecto) */
     .barra-admin {
       display: none;
       background: #0f172a;
       color: white;
-      padding: 0.8rem 5%;
+      padding: 0.75rem 5%;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
+      border-bottom: 2px solid var(--color-principal);
     }
     .barra-admin.activa { display: flex; }
     .acciones-admin { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn-admin-nuevo {
-      background: #16a34a;
-      color: white;
-      border: none;
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
+    .btn-admin-nuevo { background: #16a34a; color: white; border: none; padding: 0.45rem 0.9rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .btn-admin-exportar { background: #eab308; color: #0f172a; border: none; padding: 0.45rem 0.9rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .btn-admin-salir { background: #ef4444; color: white; border: none; padding: 0.45rem 0.9rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
+
+    /* Encabezado Blanco (Igual al diseño) */
+    header {
+      background: #ffffff;
+      padding: 0.85rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
-    .btn-admin-exportar {
-      background: #eab308;
+    .marca-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
       color: #0f172a;
-      border: none;
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn-admin-salir {
-      background: #ef4444;
-      color: white;
-      border: none;
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
     }
 
-    /* Banner Principal */
-    .hero {
-      text-align: center;
-      padding: 3rem 5%;
-      background: linear-gradient(135deg, var(--color-principal), #0f172a);
-      color: white;
-      margin-bottom: 2rem;
+    /* Buscador Central en el Header */
+    .buscador-header {
+      flex-grow: 1;
+      max-width: 520px;
+      position: relative;
+      display: flex;
+      align-items: center;
     }
-    .hero h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
-    .hero p { opacity: 0.9; font-size: 1.1rem; }
+    .buscador-header span {
+      position: absolute;
+      left: 14px;
+      color: #94a3b8;
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+    .buscador-header input {
+      width: 100%;
+      padding: 0.55rem 1rem 0.55rem 2.4rem;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--color-texto);
+      outline: none;
+      transition: all 0.2s;
+    }
+    .buscador-header input:focus {
+      background: #ffffff;
+      border-color: var(--color-principal);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
 
-    /* Contenedor y Barra de Búsqueda / Filtros */
-    .contenedor { max-width: 1100px; margin: 0 auto; padding: 0 5%; }
-    
-    .controles-busqueda {
+    /* Iconos Derecha del Header (Perfil y Carrito) */
+    .acciones-header {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-shrink: 0;
+    }
+    .btn-icono-header {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #0f172a;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.4rem 0.6rem;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    .btn-icono-header:hover { background: #f1f5f9; }
+
+    /* ============================================================
+       SECCIÓN HERO CON EL DEGRADADO AZUL A NEGRO EN LA ZONA MARCADA
+       ============================================================ */
+    .hero-sundered {
+      background: linear-gradient(90deg, #2563eb 0%, #172554 50%, #090d16 100%);
+      padding: 3.5rem 5%;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      margin-bottom: 2rem;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
     }
-    .input-buscador {
+
+    /* Recuadro Central Blanco con Logo SUNDERED */
+    .tarjeta-logo-hero {
+      background: #ffffff;
+      padding: 2.5rem 4rem;
+      border-radius: 6px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 520px;
       width: 100%;
-      padding: 0.85rem 1.2rem;
-      font-size: 1rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      outline: none;
-      transition: border-color 0.2s;
     }
-    .input-buscador:focus {
-      border-color: var(--color-principal);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    .titulo-logo-hero {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #091326;
+      letter-spacing: 2px;
+      margin-top: 1rem;
+      line-height: 1;
     }
+
+    /* Subtítulo y Botón SHOP NOW sobre el degradado */
+    .subtitulo-hero {
+      color: #f8fafc;
+      font-size: 1.15rem;
+      letter-spacing: 3px;
+      margin-top: 1.4rem;
+      margin-bottom: 1.2rem;
+      font-weight: 400;
+    }
+    .btn-shop-now {
+      background: var(--color-principal);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.75rem 2rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+      transition: all 0.2s;
+    }
+    .btn-shop-now:hover {
+      background: var(--color-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Catálogo de Productos */
+    .contenedor { max-width: 1150px; margin: 2.5rem auto 0; padding: 0 5%; }
+    
     .filtros-categorias {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
     }
     .btn-categoria {
-      background: white;
-      color: var(--color-texto);
+      background: #ffffff;
+      color: #334155;
       border: 1px solid #cbd5e1;
-      padding: 0.5rem 1rem;
+      padding: 0.5rem 1.2rem;
       border-radius: 20px;
       cursor: pointer;
       font-size: 0.9rem;
-      font-weight: 500;
+      font-weight: 600;
       transition: all 0.2s;
     }
-    .btn-categoria:hover {
-      border-color: var(--color-principal);
-      color: var(--color-principal);
-    }
-    .btn-categoria.activo {
-      background: var(--color-principal);
-      color: white;
-      border-color: var(--color-principal);
-    }
+    .btn-categoria:hover { border-color: var(--color-principal); color: var(--color-principal); }
+    .btn-categoria.activo { background: var(--color-principal); color: #ffffff; border-color: var(--color-principal); }
 
-    /* Cuadrícula de Productos */
     .grid-productos {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -154,181 +211,108 @@
     }
     .tarjeta {
       background: var(--color-tarjeta);
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.03);
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s;
-      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
-    .tarjeta:hover { transform: translateY(-4px); }
-    .tarjeta img { width: 100%; height: 200px; object-fit: cover; background: #e2e8f0; }
+    .tarjeta:hover { transform: translateY(-4px); box-shadow: 0 12px 20px rgba(0,0,0,0.08); }
+    .tarjeta img { width: 100%; height: 210px; object-fit: cover; background: #e2e8f0; }
     .info { padding: 1.2rem; display: flex; flex-direction: column; flex-grow: 1; }
     .etiqueta-cat {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       color: var(--color-principal);
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 0.3rem;
     }
-    .info h3 { font-size: 1.1rem; margin-bottom: 0.4rem; }
-    .info p { font-size: 0.9rem; color: #64748b; margin-bottom: 1rem; flex-grow: 1; }
-    .precio-fila { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
-    .precio { font-size: 1.25rem; font-weight: 700; }
+    .info h3 { font-size: 1.1rem; margin-bottom: 0.4rem; color: #0f172a; }
+    .info p { font-size: 0.88rem; color: #64748b; margin-bottom: 1rem; flex-grow: 1; line-height: 1.4; }
+    .precio-fila { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 0.8rem; border-top: 1px solid #f1f5f9; }
+    .precio { font-size: 1.25rem; font-weight: 800; color: #0f172a; }
     .btn-agregar {
       background: var(--color-principal);
       color: white;
       border: none;
-      padding: 0.5rem 1rem;
+      padding: 0.55rem 1rem;
       border-radius: 6px;
       cursor: pointer;
       font-weight: 600;
+      font-size: 0.9rem;
     }
     .btn-agregar:hover { background: var(--color-hover); }
 
-    /* Controles de edición en cada tarjeta */
+    /* Controles Admin en cada tarjeta */
     .controles-tarjeta-admin {
-      display: flex;
-      gap: 6px;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed #cbd5e1;
+      display: flex; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #cbd5e1;
     }
     .btn-editar-prod, .btn-borrar-prod {
-      flex: 1;
-      padding: 0.4rem;
-      border: none;
-      border-radius: 5px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
+      flex: 1; padding: 0.4rem; border: none; border-radius: 5px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
     }
     .btn-editar-prod { background: #e0e7ff; color: #1d4ed8; }
     .btn-borrar-prod { background: #fee2e2; color: #b91c1c; }
 
-    .sin-resultados {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 3rem;
-      color: #64748b;
-      font-size: 1.1rem;
-    }
+    .sin-resultados { grid-column: 1 / -1; text-align: center; padding: 3rem; color: #64748b; font-size: 1.1rem; }
 
     /* Modales */
     .modal-fondo {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.5);
-      justify-content: flex-end;
-      z-index: 200;
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); justify-content: flex-end; z-index: 200;
     }
     .modal-fondo.activo { display: flex; }
-    .modal-centrado {
-      justify-content: center;
-      align-items: center;
-      padding: 1rem;
-    }
+    .modal-centrado { justify-content: center; align-items: center; padding: 1rem; }
     .panel-carrito {
-      background: white;
-      width: 100%;
-      max-width: 400px;
-      height: 100%;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
+      background: white; width: 100%; max-width: 400px; height: 100%; padding: 1.5rem; display: flex; flex-direction: column;
     }
     .panel-formulario {
-      background: white;
-      width: 100%;
-      max-width: 450px;
-      max-height: 90vh;
-      overflow-y: auto;
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      background: white; width: 100%; max-width: 450px; max-height: 90vh; overflow-y: auto; border-radius: 12px; padding: 1.5rem;
     }
     .form-grupo { margin-bottom: 1rem; }
     .form-grupo label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
-    .form-grupo input[type="text"], 
-    .form-grupo input[type="number"], 
-    .form-grupo textarea {
-      width: 100%;
-      padding: 0.6rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-size: 0.95rem;
-    }
-    .zona-subida {
-      border: 2px dashed #cbd5e1;
-      border-radius: 8px;
-      padding: 1rem;
-      text-align: center;
-      background: #f8fafc;
-      cursor: pointer;
-    }
-    .zona-subida:hover { border-color: var(--color-principal); }
-    .vista-previa-img {
-      width: 100%;
-      max-height: 160px;
-      object-fit: cover;
-      border-radius: 6px;
-      margin-top: 0.8rem;
-      display: none;
-    }
+    .form-grupo input, .form-grupo textarea { width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; }
+    .zona-subida { border: 2px dashed #cbd5e1; border-radius: 8px; padding: 1rem; text-align: center; background: #f8fafc; cursor: pointer; }
+    .vista-previa-img { width: 100%; max-height: 160px; object-fit: cover; border-radius: 6px; margin-top: 0.8rem; display: none; }
     .vista-previa-img.visible { display: block; }
 
     .carrito-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 1rem; }
     .cerrar { background: none; border: none; font-size: 1.5rem; cursor: pointer; }
     .lista-carrito { flex-grow: 1; overflow-y: auto; margin: 1rem 0; }
-    .item-carrito {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.8rem 0;
-      border-bottom: 1px solid #f1f5f9;
-    }
+    .item-carrito { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid #f1f5f9; }
     .btn-eliminar { color: #ef4444; background: none; border: none; cursor: pointer; font-size: 0.85rem; }
     .carrito-footer { border-top: 1px solid #e2e8f0; padding-top: 1rem; }
     .total-fila { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem; }
-    .btn-whatsapp {
-      width: 100%;
-      background: #16a34a;
-      color: white;
-      border: none;
-      padding: 0.9rem;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .btn-whatsapp { width: 100%; background: #16a34a; color: white; border: none; padding: 0.9rem; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; }
     .btn-whatsapp:hover { background: #15803d; }
 
-    /* Botón Secreto en la esquina inferior derecha */
-    .btn-secreto-admin {
+    /* Botón Flotante de Contacto / WhatsApp directo (esquina inferior derecha como en el diseño) */
+    .btn-flotante-chat {
       position: fixed;
-      bottom: 15px;
-      right: 15px;
-      width: 36px;
-      height: 36px;
+      bottom: 20px;
+      right: 20px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      background: rgba(15, 23, 42, 0.15);
-      color: #475569;
+      background: var(--color-principal);
+      color: white;
       border: none;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
       cursor: pointer;
-      font-size: 1rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.2s;
       z-index: 150;
+      transition: transform 0.2s;
     }
-    .btn-secreto-admin:hover {
-      background: #0f172a;
-      color: white;
-      transform: scale(1.1);
+    .btn-flotante-chat:hover { transform: scale(1.08); }
+
+    @media (max-width: 650px) {
+      header { flex-wrap: wrap; gap: 0.8rem; }
+      .buscador-header { order: 3; max-width: 100%; width: 100%; }
+      .tarjeta-logo-hero { padding: 2rem 1.5rem; }
+      .titulo-logo-hero { font-size: 2.1rem; }
     }
   </style>
 </head>
@@ -344,39 +328,95 @@
     </div>
   </div>
 
-  <!-- EDITABLE: NOMBRE DE LA TIENDA -->
+  <!-- ENCABEZADO (LOGO + BUSCADOR + PERFIL / CARRITO) -->
   <header>
-    <div class="logo">Sundered</div>
-    <button class="btn-carrito" onclick="toggleCarrito()">
-      🛒 Carrito (<span id="contador">0</span>)
-    </button>
-  </header>
+    <a href="#" class="marca-header">
+      <!-- Isotipo Sundered pequeño -->
+      <svg width="32" height="36" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="56,8 22,30 22,62 52,74 52,52 38,44 56,32" fill="#1d4ed8"/>
+        <polygon points="56,8 56,32 38,44 22,30" fill="#0ea5e9"/>
+        <polygon points="22,82 54,96 54,132 22,110" fill="#1e3a8a"/>
+        <polygon points="22,82 40,76 54,96" fill="#38bdf8"/>
+        <polygon points="66,18 98,38 98,58 76,48 66,56" fill="#0284c7"/>
+        <polygon points="66,64 98,76 98,112 64,132 64,108 82,96 66,86" fill="#1d4ed8"/>
+        <polygon points="98,76 82,96 98,112" fill="#0f172a"/>
+      </svg>
+      <span>SUNDERED</span>
+    </a>
 
-  <!-- EDITABLE: TEXTOS DE BIENVENIDA -->
-  <section class="hero">
-    <h1>Bienvenido a nuestra tienda</h1>
-    <p>Envíos rápidos y atención personalizada</p>
-  </section>
-
-  <main class="contenedor">
-    <!-- BARRA DE BÚSQUEDA Y FILTROS -->
-    <div class="controles-busqueda">
-      <input 
-        type="text" 
-        id="buscador" 
-        class="input-buscador" 
-        placeholder="🔍 Buscar productos por nombre o descripción..." 
-        oninput="filtrarProductos()"
-      >
-      <div class="filtros-categorias" id="contenedorCategorias"></div>
+    <div class="buscador-header">
+      <span>🔍</span>
+      <input type="text" id="buscador" placeholder="Search" oninput="filtrarProductos()">
     </div>
 
-    <!-- AQUÍ SE CARGAN LOS PRODUCTOS -->
+    <div class="acciones-header">
+      <!-- El icono de usuario abre el Modo Administrador secreto -->
+      <button class="btn-icono-header" onclick="accederAdmin()" title="Acceso Administrador">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </button>
+      <button class="btn-icono-header" onclick="toggleCarrito()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span>(<span id="contador">0</span>)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- BANNER PRINCIPAL CON FONDO DEGRADADO AZUL A NEGRO Y TARJETA DEL LOGO -->
+  <section class="hero-sundered">
+    <div class="tarjeta-logo-hero">
+      <!-- Isotipo Cristal Fragmentado Sundered -->
+      <svg width="130" height="150" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gradAzul1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="50%" stop-color="#2563eb"/>
+            <stop offset="100%" stop-color="#1e3a8a"/>
+          </linearGradient>
+          <linearGradient id="gradAzul2" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0ea5e9"/>
+            <stop offset="60%" stop-color="#1d4ed8"/>
+            <stop offset="100%" stop-color="#091326"/>
+          </linearGradient>
+        </defs>
+        <!-- Mitad Izquierda Fragmentada -->
+        <polygon points="56,6 20,30 20,64 52,78 52,54 36,45 56,32" fill="url(#gradAzul1)"/>
+        <polygon points="56,6 56,32 36,45 20,30" fill="#7dd3fc" fill-opacity="0.5"/>
+        <polygon points="20,84 54,98 54,136 20,112" fill="url(#gradAzul2)"/>
+        <polygon points="20,84 40,78 54,98" fill="#38bdf8"/>
+        <!-- Grieta central -->
+        <polygon points="56,22 46,46 55,66 48,88 56,120 58,86 50,65 59,45" fill="#ffffff"/>
+        <!-- Mitad Derecha Fragmentada -->
+        <polygon points="64,16 100,38 100,60 76,48 64,58" fill="url(#gradAzul2)"/>
+        <polygon points="100,38 76,48 100,60" fill="#38bdf8" fill-opacity="0.6"/>
+        <polygon points="64,66 100,78 100,114 62,136 62,110 82,96 64,86" fill="url(#gradAzul1)"/>
+        <polygon points="100,78 82,96 100,114" fill="#091326" fill-opacity="0.65"/>
+      </svg>
+      <h1 class="titulo-logo-hero">SUNDERED</h1>
+    </div>
+
+    <p class="subtitulo-hero">Online Store</p>
+    <a href="#seccion-productos" class="btn-shop-now">SHOP NOW</a>
+  </section>
+
+  <!-- CATÁLOGO DE PRODUCTOS -->
+  <main class="contenedor" id="seccion-productos">
+    <div class="filtros-categorias" id="contenedorCategorias"></div>
     <div class="grid-productos" id="catalogo"></div>
   </main>
 
-  <!-- BOTÓN SECRETO PARA ENTRAR A MODO ADMINISTRADOR -->
-  <button class="btn-secreto-admin" onclick="accederAdmin()" title="Acceso Administrador">🔒</button>
+  <!-- BOTÓN FLOTANTE INFERIOR DERECHO (CONTACTO WHATSAPP DIRECTO) -->
+  <button class="btn-flotante-chat" onclick="abrirWhatsAppDirecto()" title="Contáctanos por WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+    </svg>
+  </button>
 
   <!-- MODAL PARA AGREGAR / EDITAR PRODUCTO -->
   <div class="modal-fondo modal-centrado" id="modalFormulario">
@@ -389,7 +429,7 @@
         <input type="hidden" id="prodId">
         <div class="form-grupo">
           <label>Nombre del producto *</label>
-          <input type="text" id="prodNombre" required placeholder="Ej. Camisa Casual">
+          <input type="text" id="prodNombre" required placeholder="Ej. Tenis Deportivos Urban">
         </div>
         <div class="form-grupo">
           <label>Categoría *</label>
@@ -446,7 +486,7 @@
     // 1. Cambia este número por tu WhatsApp (con código de país, sin el símbolo +)
     const TELEFONO_WHATSAPP = "5213300000000"; 
 
-    // 2. Cambia esta contraseña para entrar al Modo Administrador
+    // 2. Contraseña para entrar al Modo Administrador (al tocar el icono de usuario arriba a la derecha)
     const CLAVE_ADMIN = "admin123";
 
     // 3. Lista base de productos
@@ -492,7 +532,7 @@
     let carrito = [];
     let categoriaActual = "Todas";
     let esAdmin = false;
-    let imagenActualBase64 = ""; // Almacena temporalmente la imagen cargada
+    let imagenActualBase64 = "";
 
     function guardarEnNavegador() {
       try {
@@ -502,7 +542,6 @@
       }
     }
 
-    // --- FUNCIONES DE ADMINISTRADOR ---
     function accederAdmin() {
       if (esAdmin) return;
       const clave = prompt("Ingresa la contraseña de administrador:");
@@ -521,7 +560,6 @@
       filtrarProductos();
     }
 
-    // Procesa y optimiza la imagen seleccionada desde el dispositivo
     function procesarImagenSubida(event) {
       const archivo = event.target.files[0];
       if (!archivo) return;
@@ -530,7 +568,6 @@
       lector.onload = function(e) {
         const img = new Image();
         img.onload = function() {
-          // Redimensionar a un máximo de 600px de ancho para optimizar peso
           const canvas = document.createElement("canvas");
           const maxAncho = 600;
           let ancho = img.width;
@@ -546,9 +583,7 @@
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, ancho, alto);
 
-          // Convertir a JPEG comprimido
           imagenActualBase64 = canvas.toDataURL("image/jpeg", 0.8);
-          
           const preview = document.getElementById("vistaPrevia");
           preview.src = imagenActualBase64;
           preview.classList.add("visible");
@@ -593,9 +628,7 @@
 
     function guardarProducto(event) {
       event.preventDefault();
-      if (!imagenActualBase64) {
-        return alert("Por favor selecciona una foto para el producto.");
-      }
+      if (!imagenActualBase64) return alert("Por favor selecciona una foto para el producto.");
 
       const id = document.getElementById("prodId").value;
       const nuevoProd = {
@@ -636,20 +669,14 @@
       });
     }
 
-    // --- FUNCIONES DE CATÁLOGO Y BÚSQUEDA ---
     function renderizarCategorias() {
       const contenedor = document.getElementById("contenedorCategorias");
       const categoriasUnicas = ["Todas", ...new Set(productos.map(p => p.categoria))];
 
-      if (!categoriasUnicas.includes(categoriaActual)) {
-        categoriaActual = "Todas";
-      }
+      if (!categoriasUnicas.includes(categoriaActual)) categoriaActual = "Todas";
 
       contenedor.innerHTML = categoriasUnicas.map(cat => `
-        <button 
-          class="btn-categoria ${cat === categoriaActual ? 'activo' : ''}" 
-          onclick="seleccionarCategoria('${cat}')"
-        >
+        <button class="btn-categoria ${cat === categoriaActual ? 'activo' : ''}" onclick="seleccionarCategoria('${cat}')">
           ${cat}
         </button>
       `).join("");
@@ -663,20 +690,17 @@
 
     function filtrarProductos() {
       const textoBusqueda = document.getElementById("buscador").value.toLowerCase().trim();
-      
       const filtrados = productos.filter(prod => {
         const coincideCategoria = categoriaActual === "Todas" || prod.categoria === categoriaActual;
         const coincideTexto = prod.nombre.toLowerCase().includes(textoBusqueda) || 
                               prod.descripcion.toLowerCase().includes(textoBusqueda);
         return coincideCategoria && coincideTexto;
       });
-
       renderizarProductos(filtrados);
     }
 
     function renderizarProductos(lista) {
       const contenedor = document.getElementById("catalogo");
-      
       if (lista.length === 0) {
         contenedor.innerHTML = `<div class="sin-resultados">No se encontraron productos que coincidan con tu búsqueda.</div>`;
         return;
@@ -704,15 +728,11 @@
       `).join("");
     }
 
-    // --- FUNCIONES DEL CARRITO ---
     function agregarAlCarrito(id) {
       const producto = productos.find(p => p.id === id);
       const existente = carrito.find(item => item.id === id);
-      if (existente) {
-        existente.cantidad++;
-      } else {
-        carrito.push({ ...producto, cantidad: 1 });
-      }
+      if (existente) existente.cantidad++;
+      else carrito.push({ ...producto, cantidad: 1 });
       actualizarCarrito();
     }
 
@@ -754,19 +774,21 @@
 
     function enviarPedidoWhatsApp() {
       if (carrito.length === 0) return alert("Agrega al menos un producto.");
-      
-      let mensaje = "Hola, me gustaría hacer el siguiente pedido:\n\n";
+      let mensaje = "Hola SUNDERED, me gustaría hacer el siguiente pedido:\n\n";
       carrito.forEach(item => {
         mensaje += `• ${item.cantidad}x ${item.nombre} ($${item.precio * item.cantidad})\n`;
       });
       const total = carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
       mensaje += `\n*Total: $${total.toFixed(2)}*`;
 
-      const url = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
-      window.open(url, "_blank");
+      window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`, "_blank");
     }
 
-    // Iniciar tienda
+    function abrirWhatsAppDirecto() {
+      const mensaje = "Hola SUNDERED, tengo una consulta sobre sus productos.";
+      window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`, "_blank");
+    }
+
     renderizarCategorias();
     renderizarProductos(productos);
     actualizarCarrito();
