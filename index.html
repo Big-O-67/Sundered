@@ -470,38 +470,168 @@
     const CLAVE_ADMIN = "admin123";
 
     const PRODUCTOS_INICIALES = [
+const PRODUCTOS_INICIALES = [
       {
         id: 1,
-        nombre: "Tenis Deportivos Urban",
+        nombre: "Tenis Urbanos Chunky Blanco/Negro",
         categoria: "Calzado",
-        descripcion: "Suela ligera y diseño transpirable para uso diario.",
-        precio: 850,
-        imagen: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=80"
+        descripcion: "Suela gruesa de alto impacto con acabados en piel sintética premium.",
+        precio: 1450,
+        imagen: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&q=80"
       },
       {
         id: 2,
-        nombre: "Audífonos Inalámbricos Pro",
-        categoria: "Electrónica",
-        descripcion: "Cancelación de ruido y hasta 24 horas de batería.",
-        precio: 1200,
-        imagen: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80"
+        nombre: "Sudadera Oversize Heavyweight",
+        categoria: "Ropa",
+        descripcion: "Algodón de 450g con corte holgado streetwear y capucha doble.",
+        precio: 980,
+        imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80"
       },
       {
         id: 3,
-        nombre: "Mochila Impermeable",
-        categoria: "Accesorios",
-        descripcion: "Compartimento acolchado para laptop de hasta 16 pulgadas.",
-        precio: 650,
-        imagen: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&q=80"
+        nombre: "Chamarra Bomber Táctica Negra",
+        categoria: "Ropa",
+        descripcion: "Repelente al agua con bolsillos utilitarios en manga y cierre metálico.",
+        precio: 1650,
+        imagen: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80"
       },
       {
         id: 4,
-        nombre: "Reloj Minimalista",
+        nombre: "Lentes de Sol Futuristas Shield",
         categoria: "Accesorios",
-        descripcion: "Correa de piel sintética resistente al agua.",
-        precio: 950,
-        imagen: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80"
+        descripcion: "Armazón ligero en policarbonato con mica espejada protección UV400.",
+        precio: 620,
+        imagen: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&q=80"
+      },
+      {
+        id: 5,
+        nombre: "Bolsa Cruzada Crossbody Techwear",
+        categoria: "Accesorios",
+        descripcion: "Correa ajustable de liberación rápida y compartimentos ocultos.",
+        precio: 750,
+        imagen: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80"
+      },
+      {
+        id: 6,
+        nombre: "Reloj Cronógrafo Acero Negro",
+        categoria: "Accesorios",
+        descripcion: "Caja de 42mm en acero inoxidable mate resistente al agua.",
+        precio: 1890,
+        imagen: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80"
+      },
+      {
+        id: 7,
+        nombre: "Gorra Dad Hat Minimalista",
+        categoria: "Accesorios",
+        descripcion: "Algodón lavado con broche metálico trasero y visera curva.",
+        precio: 420,
+        imagen: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&q=80"
+      },
+      {
+        id: 8,
+        nombre: "Tenis High-Top Retro Azul",
+        categoria: "Calzado",
+        descripcion: "Corte alto con soporte acolchado en tobillo y suela antiderrapante.",
+        precio: 1720,
+        imagen: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80"
+      },
+      {
+        id: 9,
+        nombre: "Pantalón Cargo Multibolsillos",
+        categoria: "Ropa",
+        descripcion: "Corte recto relajado con cintas ajustables en tobillo y tela ripstop.",
+        precio: 1150,
+        imagen: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&q=80"
+      },
+      {
+        id: 10,
+        nombre: "Audífonos Diadema Studio Pro",
+        categoria: "Tech & Audio",
+        descripcion: "Cancelación activa de ruido, bajos profundos y 30h de batería.",
+        precio: 2100,
+        imagen: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80"
+      },
+      {
+        id: 11,
+        nombre: "Chamarra Mezclilla Vintage Wash",
+        categoria: "Ropa",
+        descripcion: "Mezclilla rígida de 14oz con lavado ácido y botones metálicos.",
+        precio: 1380,
+        imagen: "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=600&q=80"
+      },
+      {
+        id: 12,
+        nombre: "Mochila Urbana Impermeable 25L",
+        categoria: "Accesorios",
+        descripcion: "Cierres sellados contra lluvia y funda acolchada para laptop de 16\".",
+        precio: 1290,
+        imagen: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80"
+      },
+      {
+        id: 13,
+        nombre: "Playera Boxy Fit Estampado Back",
+        categoria: "Ropa",
+        descripcion: "Cuello alto acanalado, caída hombros caídos y tela 100% algodón.",
+        precio: 540,
+        imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80"
+      },
+      {
+        id: 14,
+        nombre: "Botas Urbanas Suela Track",
+        categoria: "Calzado",
+        descripcion: "Piel vegana resistente con plataforma dentada y cierre lateral.",
+        precio: 1950,
+        imagen: "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=600&q=80"
+      },
+      {
+        id: 15,
+        nombre: "Cadena Eslabón Cubano Plata",
+        categoria: "Joyería",
+        descripcion: "Acero quirúrgico 316L inoxidable de 8mm, no pierde brillo.",
+        precio: 490,
+        imagen: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80"
+      },
+      {
+        id: 16,
+        nombre: "Anillo Geométrico Acero Negro",
+        categoria: "Joyería",
+        descripcion: "Diseño facetado minimalista con acabado cepillado mate.",
+        precio: 350,
+        imagen: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80"
+      },
+      {
+        id: 17,
+        nombre: "Smartwatch Deportivo AMOLED",
+        categoria: "Tech & Audio",
+        descripcion: "Pantalla curva siempre encendida, monitor cardíaco y correa silicón.",
+        precio: 1790,
+        imagen: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80"
+      },
+      {
+        id: 18,
+        nombre: "Gorro Beanie Tejido Acanalado",
+        categoria: "Accesorios",
+        descripcion: "Punto grueso suave de ajuste corto estilo pescador moderno.",
+        precio: 320,
+        imagen: "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=600&q=80"
+      },
+      {
+        id: 19,
+        nombre: "Chaleco Acolchado Puffer Negro",
+        categoria: "Ropa",
+        descripcion: "Relleno térmico ultraligero ideal para usar sobre sudaderas.",
+        precio: 1190,
+        imagen: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80"
+      },
+      {
+        id: 20,
+        nombre: "Tenis Running Ligero Carbono",
+        categoria: "Calzado",
+        descripcion: "Malla respirable de ingeniería con amortiguación reactiva.",
+        precio: 1580,
+        imagen: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&q=80"
       }
+    ];
     ];
 
     let productos = JSON.parse(localStorage.getItem("tienda_productos")) || PRODUCTOS_INICIALES;
