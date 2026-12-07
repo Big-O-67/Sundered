@@ -21,7 +21,7 @@
     body { background: var(--color-fondo); color: var(--color-texto); padding-bottom: 80px; }
 
     /* ============================================================
-       ESTILO DE BOTONES NEÓN (DEL MOCKUP)
+       ESTILO DE BOTONES NEÓN
        ============================================================ */
     .btn-neon-cian {
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, #090d16 100%);
@@ -420,7 +420,7 @@
         </div>
         <div class="form-grupo">
           <label>Categoría *</label>
-          <input type="text" id="prodCategoria" required placeholder="Ej. Calzado, Electrónica, Accesorios...">
+          <input type="text" id="prodCategoria" required placeholder="Ej. Calzado, Ropa, Accesorios...">
         </div>
         <div class="form-grupo">
           <label>Precio ($) *</label>
@@ -470,7 +470,6 @@
     const CLAVE_ADMIN = "admin123";
 
     const PRODUCTOS_INICIALES = [
-const PRODUCTOS_INICIALES = [
       {
         id: 1,
         nombre: "Tenis Urbanos Chunky Blanco/Negro",
@@ -632,9 +631,8 @@ const PRODUCTOS_INICIALES = [
         imagen: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&q=80"
       }
     ];
-    ];
 
-    let productos = JSON.parse(localStorage.getItem("tienda_productos")) || PRODUCTOS_INICIALES;
+    let productos = JSON.parse(localStorage.getItem("tienda_productos_v2")) || PRODUCTOS_INICIALES;
     let carrito = [];
     let categoriaActual = "Todas";
     let esAdmin = false;
@@ -642,7 +640,7 @@ const PRODUCTOS_INICIALES = [
 
     function guardarEnNavegador() {
       try {
-        localStorage.setItem("tienda_productos", JSON.stringify(productos));
+        localStorage.setItem("tienda_productos_v2", JSON.stringify(productos));
       } catch (e) {
         alert("Memoria llena en el navegador. Intenta borrar productos antiguos o usar imágenes más ligeras.");
       }
