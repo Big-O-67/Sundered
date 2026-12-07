@@ -240,7 +240,7 @@
       transition: transform 0.2s, box-shadow 0.2s;
     }
     .tarjeta:hover { transform: translateY(-4px); box-shadow: 0 12px 20px rgba(0,0,0,0.08); }
-    .tarjeta img { width: 100%; height: 210px; object-fit: cover; background: #e2e8f0; }
+    .tarjeta img { width: 100%; height: 230px; object-fit: cover; background: #e2e8f0; }
     .info { padding: 1.2rem; display: flex; flex-direction: column; flex-grow: 1; }
     .etiqueta-cat {
       font-size: 0.72rem;
@@ -289,7 +289,7 @@
     }
     .form-grupo { margin-bottom: 1rem; }
     .form-grupo label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.3rem; }
-    .form-grupo input, .form-grupo textarea { width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
+    .form-grupo input, .form-grupo textarea, .form-grupo select { width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.95rem; }
     .zona-subida { border: 2px dashed #cbd5e1; border-radius: 8px; padding: 1rem; text-align: center; background: #f8fafc; cursor: pointer; }
     .vista-previa-img { width: 100%; max-height: 160px; object-fit: cover; border-radius: 6px; margin-top: 0.8rem; display: none; }
     .vista-previa-img.visible { display: block; }
@@ -329,8 +329,8 @@
   <div class="barra-admin" id="barraAdmin">
     <span>🛠️ <strong>Modo Administrador Activo</strong></span>
     <div class="acciones-admin">
-      <button class="btn-neon-cian" onclick="abrirFormularioProducto()">+ Nuevo Producto</button>
-      <button class="btn-neon-purpura" onclick="restaurarCatalogo500()">🔄 Restaurar 500 productos</button>
+      <button class="btn-neon-cian" onclick="abrirFormularioProducto()">+ Nueva Playera</button>
+      <button class="btn-neon-purpura" onclick="restaurarCatalogo200()">🔄 Restaurar 200 playeras</button>
       <button class="btn-neon-cian" style="border-color: #ef4444; box-shadow: 0 0 10px rgba(239,68,68,0.4);" onclick="cerrarModoAdmin()">Salir</button>
     </div>
   </div>
@@ -352,7 +352,7 @@
 
     <div class="buscador-header">
       <span>🔍</span>
-      <input type="text" id="buscador" placeholder="Buscar entre 500 artículos..." oninput="reiniciarYFiltrar()">
+      <input type="text" id="buscador" placeholder="Buscar playeras deportivas, formales, oversize..." oninput="reiniciarYFiltrar()">
     </div>
 
     <div class="acciones-header">
@@ -421,33 +421,33 @@
     </svg>
   </button>
 
-  <!-- MODAL PARA AGREGAR / EDITAR PRODUCTO -->
+  <!-- MODAL PARA AGREGAR / EDITAR PLAYERA -->
   <div class="modal-fondo modal-centrado" id="modalFormulario">
     <div class="panel-formulario">
       <div class="carrito-header">
-        <h2 id="tituloFormulario">Nuevo Producto</h2>
+        <h2 id="tituloFormulario">Nueva Playera</h2>
         <button class="cerrar" onclick="cerrarFormularioProducto()">✕</button>
       </div>
       <form id="formProducto" onsubmit="guardarProducto(event)">
         <input type="hidden" id="prodId">
         <div class="form-grupo">
-          <label>Nombre del producto *</label>
-          <input type="text" id="prodNombre" required placeholder="Ej. Tenis Deportivos Urban">
+          <label>Nombre de la playera *</label>
+          <input type="text" id="prodNombre" required placeholder="Ej. Playera Polo Piqué Negra">
         </div>
         <div class="form-grupo">
-          <label>Categoría *</label>
-          <input type="text" id="prodCategoria" required placeholder="Ej. Calzado, Ropa, Accesorios...">
+          <label>Clasificación *</label>
+          <input type="text" id="prodCategoria" required placeholder="Deportivas, Formales, Oversize, Básicas, Gráficas">
         </div>
         <div class="form-grupo">
           <label>Precio ($) *</label>
-          <input type="number" step="0.01" id="prodPrecio" required placeholder="Ej. 450">
+          <input type="number" step="0.01" id="prodPrecio" required placeholder="Ej. 550">
         </div>
         <div class="form-grupo">
           <label>Descripción *</label>
-          <textarea id="prodDescripcion" rows="2" required placeholder="Breve descripción del producto"></textarea>
+          <textarea id="prodDescripcion" rows="2" required placeholder="Tela, corte, gramaje y estilo"></textarea>
         </div>
         <div class="form-grupo">
-          <label>Foto del producto *</label>
+          <label>Foto de la playera *</label>
           <div class="zona-subida" onclick="document.getElementById('prodArchivo').click()">
             <span>📁 Toca aquí para seleccionar una foto de tu dispositivo</span>
             <input type="file" id="prodArchivo" accept="image/*" style="display: none;" onchange="procesarImagenSubida(event)">
@@ -455,7 +455,7 @@
           </div>
         </div>
         <button type="submit" class="btn-neon-cian btn-full-neon">
-          Guardar Producto
+          Guardar Playera
         </button>
       </form>
     </div>
@@ -486,148 +486,307 @@
     const CLAVE_ADMIN = "admin123";
 
     // =========================================================================
-    // GENERADOR DE 100 ARTÍCULOS POR CADA CLASIFICACIÓN (500 ARTÍCULOS TOTALES)
+    // 200 TIPOS DE PLAYERAS CLASIFICADAS EN 5 ESTILOS (40 POR CLASIFICACIÓN)
     // =========================================================================
-    function generarCatalogoMasivo() {
-      const basesPorCategoria = {
-        "Calzado": {
-          modelos: [
-            "Tenis Urbanos Chunky", "Sneakers High-Top Retro", "Botas Urbanas Suela Track",
-            "Tenis Running Carbono", "Tenis Skate Gamuza", "Botines Chelsea Cuero",
-            "Tenis Minimalistas Low", "Sneakers Futuristas Air", "Mocasines Suela Gruesa",
-            "Tenis Deportivos Knit"
-          ],
-          fotos: [
-            "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&q=80",
-            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80",
-            "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=600&q=80",
-            "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&q=80",
-            "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600&q=80",
-            "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&q=80"
-          ],
-          descBase: "Suela antiderrapante de alta resistencia, plantilla ergonómica y acabados premium",
-          precioMin: 1150
-        },
-        "Ropa": {
-          modelos: [
-            "Sudadera Oversize Heavyweight", "Chamarra Bomber Táctica", "Pantalón Cargo Ripstop",
-            "Chamarra Mezclilla Wash", "Playera Boxy Fit", "Chaleco Acolchado Puffer",
-            "Hoodie Zip-Up Street", "Jeans Baggy Fit", "Sobrecamisa Franela Gruesa",
-            "Pants Deportivo Tech"
-          ],
-          fotos: [
-            "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80",
-            "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80",
-            "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&q=80",
-            "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=600&q=80",
-            "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80",
-            "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80"
-          ],
-          descBase: "Corte streetwear moderno con costuras reforzadas y tejido respirable de alto gramaje",
-          precioMin: 590
-        },
-        "Accesorios": {
-          modelos: [
-            "Lentes de Sol Futuristas", "Bolsa Cruzada Techwear", "Gorra Dad Hat Minimalista",
-            "Mochila Urbana Impermeable", "Gorro Beanie Acanalado", "Cinturón Táctico Hebilla Metal",
-            "Cartera Tarjetero RFID", "Lentes Armazón Transparente", "Bandolera Compacta Nylon",
-            "Gorra Snapback Bordada"
-          ],
-          fotos: [
-            "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&q=80",
-            "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80",
-            "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&q=80",
-            "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80",
-            "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=600&q=80"
-          ],
-          descBase: "Diseño funcional resistente al uso diario con detalles metálicos y acabados mate",
-          precioMin: 350
-        },
-        "Joyería": {
-          modelos: [
-            "Cadena Eslabón Cubano", "Anillo Geométrico Acero", "Pulsera Eslabones Gruesos",
-            "Collar Dije Cristal Azul", "Anillo Sello Minimalista", "Cadena Figaro Plata",
-            "Brazalete Rígido Negro", "Aretes Arracadas Acero", "Collar Doble Capa",
-            "Anillo Facetado Titanio"
-          ],
-          fotos: [
-            "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80",
-            "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80",
-            "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80",
-            "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80"
-          ],
-          descBase: "Acero quirúrgico 316L inoxidable hipoalergénico resistente al agua y sudor",
-          precioMin: 320
-        },
-        "Tech & Audio": {
-          modelos: [
-            "Audífonos Diadema Studio", "Smartwatch Deportivo AMOLED", "Reloj Cronógrafo Acero",
-            "Audífonos In-Ear TWS", "Bocina Portátil Neón", "Reloj Digital Retro",
-            "Audífonos Gamer Inalámbricos", "Smartband Fitness Pro", "Powerbank Magnético Slim",
-            "Reloj Minimalista Cuarzo"
-          ],
-          fotos: [
-            "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80",
-            "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80",
-            "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80",
-            "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&q=80"
-          ],
-          descBase: "Tecnología de última generación con batería de larga duración y diseño ergonómico",
-          precioMin: 1290
-        }
+    function generar200PlayerasClasificadas() {
+      const clasificaciones = {
+        "Deportivas": [
+          {
+            nombre: "Playera Dry-Fit Running Pro",
+            foto: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=600&q=80",
+            desc: "Microfibra ultraligera de secado rápido con ventilación en espalda para entrenamiento.",
+            precio: 520
+          },
+          {
+            nombre: "Playera Compresión Gym Tech",
+            foto: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80",
+            desc: "Tejido elástico en 4 direcciones que se adapta al cuerpo y controla la humedad.",
+            precio: 580
+          },
+          {
+            nombre: "Playera Mesh Transpirable Active",
+            foto: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&q=80",
+            desc: "Paneles laterales de malla perforada ideales para cardio y alto rendimiento.",
+            precio: 490
+          },
+          {
+            nombre: "Playera Deportiva Manga Raglán",
+            foto: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80",
+            desc: "Costuras planas antirozaduras y corte ergonómico para máxima libertad de movimiento.",
+            precio: 540
+          },
+          {
+            nombre: "Playera Training Sin Costuras",
+            foto: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600&q=80",
+            desc: "Tecnología seamless sin costuras laterales y tratamiento antiolor.",
+            precio: 610
+          },
+          {
+            nombre: "Playera Térmica Manga Larga Sport",
+            foto: "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?w=600&q=80",
+            desc: "Mantiene la temperatura muscular en entrenamientos al aire libre.",
+            precio: 650
+          },
+          {
+            nombre: "Playera Atletismo Ligera Aero",
+            foto: "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&q=80",
+            desc: "Peso pluma de 110g con protección solar UPF 30+.",
+            precio: 480
+          },
+          {
+            nombre: "Playera Cross-Training Reforzada",
+            foto: "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=600&q=80",
+            desc: "Mezcla de algodón técnico y poliéster resistente a la fricción con barras.",
+            precio: 560
+          }
+        ],
+        "Formales": [
+          {
+            nombre: "Playera Polo Piqué Ejecutiva",
+            foto: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&q=80",
+            desc: "Cuello tejido estructurado con botonadura oculta y algodón mercerizado de brillo sutil.",
+            precio: 690
+          },
+          {
+            nombre: "Playera Cuello Mao Minimalista",
+            foto: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=600&q=80",
+            desc: "Corte sastre slim-fit ideal para usar debajo de saco o blazer casual.",
+            precio: 650
+          },
+          {
+            nombre: "Playera Algodón Supima Satinado",
+            foto: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80",
+            desc: "Fibra extralarga de tacto sedoso y caída limpia para un look smart-casual.",
+            precio: 720
+          },
+          {
+            nombre: "Playera Polo Tejido Fino Jersey",
+            foto: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80",
+            desc: "Puños ajustados y cuello firme que no se dobla durante toda la jornada.",
+            precio: 680
+          },
+          {
+            nombre: "Playera Cuello V Elegante Slim",
+            foto: "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&q=80",
+            desc: "Escote discreto con ribete fino para combinar con pantalón de vestir.",
+            precio: 590
+          },
+          {
+            nombre: "Playera Polo Manga Larga Formal",
+            foto: "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?w=600&q=80",
+            desc: "Elegancia relajada en punto de algodón peinado de alta densidad.",
+            precio: 760
+          },
+          {
+            nombre: "Playera Henley Botones Nácar",
+            foto: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600&q=80",
+            desc: "Tapeta de 3 botones con acabado pulido y corte entallado moderno.",
+            precio: 640
+          },
+          {
+            nombre: "Playera Ejecutiva Antiarrugas",
+            foto: "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=600&q=80",
+            desc: "Tejido de fácil planchado que conserva una apariencia impecable todo el día.",
+            precio: 710
+          }
+        ],
+        "Oversize": [
+          {
+            nombre: "Playera Boxy Fit Heavyweight 280g",
+            foto: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80",
+            desc: "Corte cuadrado ancho, hombros caídos y cuello grueso acanalado de 3 cm.",
+            precio: 620
+          },
+          {
+            nombre: "Playera Drop-Shoulder Streetwear",
+            foto: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80",
+            desc: "Silueta amplia urbana en algodón 100% grueso de caída estructurada.",
+            precio: 640
+          },
+          {
+            nombre: "Playera Oversize Vintage Acid Wash",
+            foto: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600&q=80",
+            desc: "Teñido mineral desgastado con costuras visibles estilo retro.",
+            precio: 690
+          },
+          {
+            nombre: "Playera Extra Ancha Manga al Codo",
+            foto: "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&q=80",
+            desc: "Mangas amplias de corte relajado y tela suave pre-encogida.",
+            precio: 610
+          },
+          {
+            nombre: "Playera Oversize Cuello Alto Mock",
+            foto: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=600&q=80",
+            desc: "Cuello ligeramente elevado de ajuste firme con cuerpo holgado.",
+            precio: 660
+          },
+          {
+            nombre: "Playera Skate Fit Doble Costura",
+            foto: "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=600&q=80",
+            desc: "Construcción ultrarresistente pensada para uso rudo diario.",
+            precio: 630
+          },
+          {
+            nombre: "Playera Oversize Manga Larga",
+            foto: "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?w=600&q=80",
+            desc: "Corte amplio con puños ajustados que crean volumen en las mangas.",
+            precio: 720
+          },
+          {
+            nombre: "Playera Heavy Cotton Azul Profundo",
+            foto: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&q=80",
+            desc: "Teñido reactivo de alta fijación en tejido de punto cerrado.",
+            precio: 650
+          }
+        ],
+        "Básicas": [
+          {
+            nombre: "Playera Esencial Blanca 100% Algodón",
+            foto: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=600&q=80",
+            desc: "Corte regular clásico indispensable para combinar con cualquier prenda.",
+            precio: 420
+          },
+          {
+            nombre: "Playera Básica Negra Cuello Redondo",
+            foto: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80",
+            desc: "Algodón peinado suave de 200g que no se transparenta ni pierde color.",
+            precio: 440
+          },
+          {
+            nombre: "Playera Casual Gris Jaspe",
+            foto: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600&q=80",
+            desc: "Textura suave mezcla de algodón natural de uso cotidiano.",
+            precio: 430
+          },
+          {
+            nombre: "Playera Tono Arena Minimal",
+            foto: "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&q=80",
+            desc: "Color neutro versátil con costuras limpias y etiqueta impresa sin roce.",
+            precio: 450
+          },
+          {
+            nombre: "Playera Azul Marino Clásica",
+            foto: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&q=80",
+            desc: "Corte recto cómodo con refuerzo de hombro a hombro.",
+            precio: 440
+          },
+          {
+            nombre: "Playera Básica Bolsillo Frontal",
+            foto: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80",
+            desc: "Detalle de bolsillo discreto en el pecho y tela respirable.",
+            precio: 470
+          },
+          {
+            nombre: "Playera Básica Manga Larga",
+            foto: "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?w=600&q=80",
+            desc: "Prenda ligera de entretiempo con ajuste cómodo.",
+            precio: 510
+          },
+          {
+            nombre: "Playera Orgánica Suave Tacto",
+            foto: "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=600&q=80",
+            desc: "Algodón sustentable certificado con acabado lavado enzimático.",
+            precio: 490
+          }
+        ],
+        "Gráficas": [
+          {
+            nombre: "Playera Estampado Arte Urbano",
+            foto: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80",
+            desc: "Serigrafía frontal en tintas plastisol de alta resistencia al lavado.",
+            precio: 620
+          },
+          {
+            nombre: "Playera Back Print Geométrico",
+            foto: "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=600&q=80",
+            desc: "Diseño minimalista al frente y gráfico de gran formato en la espalda.",
+            precio: 650
+          },
+          {
+            nombre: "Playera Rayas Horizontales Retro",
+            foto: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=600&q=80",
+            desc: "Patrón de rayas tejidas en hilo con cuello en contraste.",
+            precio: 590
+          },
+          {
+            nombre: "Playera Tipografía Futurista",
+            foto: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&q=80",
+            desc: "Estampado en relieve puff-print sobre algodón pesado negro.",
+            precio: 660
+          },
+          {
+            nombre: "Playera Gráfico Vintage Desgastado",
+            foto: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600&q=80",
+            desc: "Impresión estilo archivo retro sobre tela con lavado suave.",
+            precio: 640
+          },
+          {
+            nombre: "Playera Ilustración Abstracta",
+            foto: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80",
+            desc: "Tinta base agua transpirable que no se siente rígida al tacto.",
+            precio: 610
+          },
+          {
+            nombre: "Playera Edición Especial Sundered",
+            foto: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&q=80",
+            desc: "Emblema geométrico en pecho y detalles gráficos en manga.",
+            precio: 680
+          },
+          {
+            nombre: "Playera Estampado Monocromo",
+            foto: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=600&q=80",
+            desc: "Contraste limpio en blanco y negro con corte moderno.",
+            precio: 600
+          }
+        ]
       };
 
-      const ediciones = [
-        "Edición Core", "Obsidian", "Cyber Blue", "Shadow", "Carbon",
-        "Apex", "Stealth", "Vortex", "Neon", "Phantom"
-      ];
-
+      const series = ["Serie Alpha", "Edición Core", "Línea Pro", "Colección Urban", "Edición Limitada"];
       const listaCompleta = [];
       let idGlobal = 1;
 
-      for (const [categoria, datos] of Object.entries(basesPorCategoria)) {
-        // Genera exactamente 100 artículos por cada categoría
-        for (let i = 0; i < 100; i++) {
-          const modelo = datos.modelos[i % datos.modelos.length];
-          const edicion = ediciones[Math.floor(i / datos.modelos.length) % ediciones.length];
-          const foto = datos.fotos[i % datos.fotos.length];
-          const numeroSerie = String(i + 1).padStart(3, "0");
-          const precioCalculado = datos.precioMin + ((i % 10) * 85);
-
-          listaCompleta.push({
-            id: idGlobal++,
-            nombre: `${modelo} ${edicion} #${numeroSerie}`,
-            categoria: categoria,
-            descripcion: `${datos.descBase}. Serie limitada ${edicion}.`,
-            precio: precioCalculado,
-            imagen: foto
-          });
+      // 5 clasificaciones x 8 modelos x 5 series = 200 tipos de playeras exactas (40 por clasificación)
+      for (const [clasificacion, modelos] of Object.entries(clasificaciones)) {
+        for (let s = 0; s < series.length; s++) {
+          for (let m = 0; m < modelos.length; m++) {
+            const item = modelos[m];
+            const numero = String((s * 8) + m + 1).padStart(2, "0");
+            listaCompleta.push({
+              id: idGlobal++,
+              nombre: `${item.nombre} — ${series[s]} #${numero}`,
+              categoria: clasificacion,
+              descripcion: item.desc,
+              precio: item.precio + (s * 25),
+              imagen: item.foto
+            });
+          }
         }
       }
 
       return listaCompleta;
     }
 
-    const PRODUCTOS_INICIALES = generarCatalogoMasivo();
-    let productos = JSON.parse(localStorage.getItem("tienda_productos_500")) || PRODUCTOS_INICIALES;
+    const PRODUCTOS_INICIALES = generar200PlayerasClasificadas();
+    let productos = JSON.parse(localStorage.getItem("tienda_200_playeras_clasificadas")) || PRODUCTOS_INICIALES;
     let carrito = [];
     let categoriaActual = "Todas";
     let esAdmin = false;
     let imagenActualBase64 = "";
-    let limiteVisible = 24; // Muestra de 24 en 24 para que la página sea ultra rápida
+    let limiteVisible = 24;
 
     function guardarEnNavegador() {
       try {
-        localStorage.setItem("tienda_productos_500", JSON.stringify(productos));
+        localStorage.setItem("tienda_200_playeras_clasificadas", JSON.stringify(productos));
       } catch (e) {
         alert("Memoria llena en el navegador. Usa imágenes más ligeras.");
       }
     }
 
-    function restaurarCatalogo500() {
-      if (confirm("¿Restaurar los 500 productos originales (100 por categoría)?")) {
-        localStorage.removeItem("tienda_productos_500");
-        productos = generarCatalogoMasivo();
+    function restaurarCatalogo200() {
+      if (confirm("¿Restaurar las 200 playeras clasificadas originales?")) {
+        localStorage.removeItem("tienda_200_playeras_clasificadas");
+        productos = generar200PlayerasClasificadas();
         renderizarCategorias();
         reiniciarYFiltrar();
       }
@@ -692,7 +851,7 @@
 
       if (id) {
         const prod = productos.find(p => p.id === id);
-        titulo.textContent = "Editar Producto";
+        titulo.textContent = "Editar Playera";
         document.getElementById("prodId").value = prod.id;
         document.getElementById("prodNombre").value = prod.nombre;
         document.getElementById("prodCategoria").value = prod.categoria;
@@ -703,7 +862,7 @@
         preview.src = prod.imagen;
         preview.classList.add("visible");
       } else {
-        titulo.textContent = "Nuevo Producto";
+        titulo.textContent = "Nueva Playera";
         document.getElementById("prodId").value = "";
         imagenActualBase64 = "";
         preview.src = "";
@@ -719,7 +878,7 @@
 
     function guardarProducto(event) {
       event.preventDefault();
-      if (!imagenActualBase64) return alert("Por favor selecciona una foto para el producto.");
+      if (!imagenActualBase64) return alert("Por favor selecciona una foto para la playera.");
 
       const id = document.getElementById("prodId").value;
       const nuevoProd = {
@@ -745,7 +904,7 @@
     }
 
     function borrarProducto(id) {
-      if (confirm("¿Seguro que deseas eliminar este producto de la tienda?")) {
+      if (confirm("¿Seguro que deseas eliminar esta playera de la tienda?")) {
         productos = productos.filter(p => p.id !== id);
         guardarEnNavegador();
         renderizarCategorias();
@@ -807,12 +966,12 @@
       if (lista.length === 0) {
         textoContador.textContent = "";
         zonaCargarMas.innerHTML = "";
-        contenedor.innerHTML = `<div class="sin-resultados">No se encontraron productos que coincidan con tu búsqueda.</div>`;
+        contenedor.innerHTML = `<div class="sin-resultados">No se encontraron playeras que coincidan con tu búsqueda.</div>`;
         return;
       }
 
       const visibles = lista.slice(0, limiteVisible);
-      textoContador.textContent = `Mostrando ${visibles.length} de ${lista.length} artículos en ${categoriaActual}`;
+      textoContador.textContent = `Mostrando ${visibles.length} de ${lista.length} playeras (${categoriaActual})`;
 
       contenedor.innerHTML = visibles.map(prod => `
         <div class="tarjeta">
@@ -839,7 +998,7 @@
         const restantes = lista.length - visibles.length;
         zonaCargarMas.innerHTML = `
           <button class="btn-neon-purpura" onclick="cargarMasProductos()">
-            Cargar más artículos (${restantes} disponibles)
+            Cargar más playeras (${restantes} disponibles)
           </button>
         `;
       } else {
@@ -892,7 +1051,7 @@
     }
 
     function enviarPedidoWhatsApp() {
-      if (carrito.length === 0) return alert("Agrega al menos un producto.");
+      if (carrito.length === 0) return alert("Agrega al menos una playera.");
       let mensaje = "Hola SUNDERED, me gustaría hacer el siguiente pedido:\n\n";
       carrito.forEach(item => {
         mensaje += `• ${item.cantidad}x ${item.nombre} ($${item.precio * item.cantidad})\n`;
@@ -904,7 +1063,7 @@
     }
 
     function abrirWhatsAppDirecto() {
-      const mensaje = "Hola SUNDERED, tengo una consulta sobre sus productos.";
+      const mensaje = "Hola SUNDERED, tengo una consulta sobre sus playeras.";
       window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`, "_blank");
     }
 
