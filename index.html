@@ -21,7 +21,7 @@
     body { background: var(--color-fondo); color: var(--color-texto); padding-bottom: 80px; }
 
     /* ============================================================
-       BOTONES NEÓN REDISEÑADOS
+       BOTONES NEÓN
        ============================================================ */
     .btn-neon-cian {
       background: linear-gradient(180deg, #131c31 0%, #070b14 100%);
@@ -210,7 +210,7 @@
       text-transform: uppercase;
     }
 
-    /* Catálogo y Tarjetas Editoriales */
+    /* Catálogo y Tarjetas */
     .contenedor { max-width: 1180px; margin: 2.5rem auto 0; padding: 0 5%; }
     
     .filtros-categorias {
@@ -254,9 +254,12 @@
     .tarjeta-img-box {
       position: relative;
       width: 100%;
-      height: 265px;
+      height: 270px;
       overflow: hidden;
-      background: #e2e8f0;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .tarjeta-img-box img {
       width: 100%;
@@ -410,7 +413,7 @@
     <span>🛠️ <strong>Modo Administrador Activo</strong></span>
     <div class="acciones-admin">
       <button class="btn-neon-cian" onclick="abrirFormularioProducto()">+ Nueva Prenda</button>
-      <button class="btn-neon-purpura" onclick="restaurarCatalogo100()">🔄 Restaurar 100 prendas</button>
+      <button class="btn-neon-purpura" onclick="restaurarCatalogo50()">🔄 Restaurar 50 diseños</button>
       <button class="btn-neon-cian" style="border-color: #ef4444; box-shadow: 0 0 10px rgba(239,68,68,0.4);" onclick="cerrarModoAdmin()">Salir</button>
     </div>
   </div>
@@ -432,7 +435,7 @@
 
     <div class="buscador-header">
       <span>🔍</span>
-      <input type="text" id="buscador" placeholder="Buscar por modelo, corte, polo o referencia..." oninput="reiniciarYFiltrar()">
+      <input type="text" id="buscador" placeholder="Buscar fútbol, básquet, polos formales, oversize..." oninput="reiniciarYFiltrar()">
     </div>
 
     <div class="acciones-header">
@@ -512,7 +515,7 @@
         <input type="hidden" id="prodId">
         <div class="form-grupo">
           <label>Nombre del modelo *</label>
-          <input type="text" id="prodNombre" required placeholder="Ej. Polo Savile Mercerizada">
+          <input type="text" id="prodNombre" required placeholder="Ej. Jersey Fútbol Pro / Polo Piqué">
         </div>
         <div class="form-grupo">
           <label>Clasificación *</label>
@@ -524,7 +527,7 @@
         </div>
         <div class="form-grupo">
           <label>Diseño y confección *</label>
-          <textarea id="prodDescripcion" rows="2" required placeholder="Corte, gramaje, cuello y detalles de diseño"></textarea>
+          <textarea id="prodDescripcion" rows="2" required placeholder="Deporte, corte, cuello y detalles de diseño"></textarea>
         </div>
         <div class="form-grupo">
           <label>Foto de la prenda *</label>
@@ -566,512 +569,57 @@
     const CLAVE_ADMIN = "admin123";
 
     // =========================================================================
-    // MOTOR DE 100 IMÁGENES DISTINTAS (CADA PRENDA TIENE SU PROPIA IMAGEN)
+    // MOTOR VECTORIAL DE 50 DISEÑOS ÚNICOS (10 POR CATEGORÍA, CERO REPETICIONES)
     // =========================================================================
-    const FOTOS_PLAYERAS = [
-      "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1622445275463-afa2ab738c34?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1554568218-0f1715e72254?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1527719327859-c6ce80353573?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1571945153237-4929e783af4a?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1618354691438-25bc04584723?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1503342394128-c104d54dba01?auto=format&fit=crop&w=600&q=80"
-    ];
+    function generarImagenDisenoUnico(id, categoria) {
+      const idx = (id - 1) % 10;
 
-    const FOTOS_POLOS = [
-      "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1626557981101-aae6f84aa6ff?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&q=80",
-      "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80"
-    ];
+      const paletas10 = [
+        { tela: "#0f172a", trazo: "#38bdf8", acento: "#2563eb", fondo1: "#090d16", fondo2: "#1e293b" },
+        { tela: "#f8fafc", trazo: "#0f172a", acento: "#2563eb", fondo1: "#1e293b", fondo2: "#334155" },
+        { tela: "#1e3a8a", trazo: "#7dd3fc", acento: "#38bdf8", fondo1: "#090d16", fondo2: "#172554" },
+        { tela: "#18181b", trazo: "#a855f7", acento: "#38bdf8", fondo1: "#09090b", fondo2: "#27272a" },
+        { tela: "#e2e8f0", trazo: "#1e293b", acento: "#0284c7", fondo1: "#0f172a", fondo2: "#1e293b" },
+        { tela: "#27272a", trazo: "#38bdf8", acento: "#f43f5e", fondo1: "#090d16", fondo2: "#18181b" },
+        { tela: "#d6d3d1", trazo: "#1c1917", acento: "#2563eb", fondo1: "#1c1917", fondo2: "#292524" },
+        { tela: "#0c4a6e", trazo: "#e0f2fe", acento: "#38bdf8", fondo1: "#082f49", fondo2: "#0f172a" },
+        { tela: "#111827", trazo: "#10b981", acento: "#38bdf8", fondo1: "#030712", fondo2: "#1f2937" },
+        { tela: "#fafaf9", trazo: "#18181b", acento: "#eab308", fondo1: "#090d16", fondo2: "#1e293b" }
+      ];
 
-    const VARIACIONES_VISUALES = [
-      "object-position: center center;",
-      "object-position: top center; filter: hue-rotate(18deg) saturate(1.12);",
-      "object-position: bottom center; filter: hue-rotate(185deg) contrast(1.06);",
-      "object-position: left center; filter: sepia(0.22) contrast(1.08);",
-      "object-position: right center; filter: hue-rotate(305deg) brightness(0.96);",
-      "object-position: center 20%; filter: hue-rotate(48deg) saturate(1.18);",
-      "object-position: center 80%; filter: hue-rotate(140deg) contrast(1.05);",
-      "object-position: 25% 50%; filter: hue-rotate(235deg) brightness(1.04);",
-      "object-position: 75% 50%; filter: grayscale(0.35) contrast(1.12);",
-      "object-position: center center; filter: hue-rotate(92deg) saturate(1.15);"
-    ];
+      const p = paletas10[idx];
+      let silueta = "";
+      let cuello = "";
+      let arte = "";
 
-    function obtenerImagenDistinta(id, categoria) {
-      if (categoria === "Formales") {
-        const idxPolo = (id - 21) % FOTOS_POLOS.length;
-        const idxVar = Math.floor((id - 21) / FOTOS_POLOS.length);
-        return {
-          url: FOTOS_POLOS[idxPolo],
-          estilo: VARIACIONES_VISUALES[idxVar % VARIACIONES_VISUALES.length]
-        };
-      }
-      const idxFoto = (id * 3 + Math.floor(id / 7)) % FOTOS_PLAYERAS.length;
-      const idxVar = id % VARIACIONES_VISUALES.length;
-      return {
-        url: FOTOS_PLAYERAS[idxFoto],
-        estilo: VARIACIONES_VISUALES[idxVar]
-      };
-    }
-
-    // =========================================================================
-    // 100 MODELOS CON NOMBRES, DISEÑOS E IMÁGENES ÚNICAS
-    // =========================================================================
-    const CATALOGO_100_UNICO = [
-      // ==================== 1. DEPORTIVAS (20 DISEÑOS DISTINTOS) ====================
-      { categoria: "Deportivas", nombre: "Velocity AeroDry Ultra-Light", precio: 490, descripcion: "Diseño sin costuras en hombros con microperforaciones láser dorsales para running de fondo." },
-      { categoria: "Deportivas", nombre: "Apex Compression Second-Skin", precio: 560, descripcion: "Patronaje anatómico de compresión gradual en pecho y dorsales con soporte muscular activo." },
-      { categoria: "Deportivas", nombre: "Vortex Mesh 360 Ventilated", precio: 520, descripcion: "Inserciones laterales de malla abierta hexagonal que aceleran la evaporación térmica." },
-      { categoria: "Deportivas", nombre: "ThermoCore Long-Sleeve Tech", precio: 640, descripcion: "Manga larga con puños con abertura para pulgar e interior térmico micropolar." },
-      { categoria: "Deportivas", nombre: "ZeroSeam Tubular Knit", precio: 590, descripcion: "Tejido circular continuo sin costuras laterales para cero fricción en entrenamientos largos." },
-      { categoria: "Deportivas", nombre: "IronGrip Cross-Training Tee", precio: 550, descripcion: "Refuerzo antiabrasión en clavículas y abdomen diseñado para levantamiento olímpico." },
-      { categoria: "Deportivas", nombre: "Stratos 105g Featherweight", precio: 470, descripcion: "Confección ultraligera de 105 gramos con cuello termosellado sin etiquetas." },
-      { categoria: "Deportivas", nombre: "NightPulse Reflective Runner", precio: 610, descripcion: "Bandas reflectantes geométricas en omóplatos y dobladillo trasero extendido." },
-      { categoria: "Deportivas", nombre: "CourtPro Raglan Stretch", precio: 580, descripcion: "Mangas tipo raglán articuladas en 4 vías para máxima amplitud en deportes de raqueta." },
-      { categoria: "Deportivas", nombre: "SilverIon Anti-Odor Active", precio: 530, descripcion: "Hilos tratados con iones de plata que bloquean bacterias durante sesiones dobles." },
-      { categoria: "Deportivas", nombre: "RidgeLine Trail Ripstop Tee", precio: 570, descripcion: "Panel superior antidesgarro resistente a correas de mochila de hidratación." },
-      { categoria: "Deportivas", nombre: "BarWork Calisthenics Muscle Cut", precio: 510, descripcion: "Sisa rebajada y corte en V que libera escápulas para dominadas y fondos." },
-      { categoria: "Deportivas", nombre: "ZenFlow Bamboo-Stretch Tee", precio: 620, descripcion: "Mezcla orgánica de bambú y elastano con caída fluida para movilidad y yoga." },
-      { categoria: "Deportivas", nombre: "HexaCool Laser-Vent Pro", precio: 595, descripcion: "Patrón de ventilación cortado a láser en forma de panal sobre la columna." },
-      { categoria: "Deportivas", nombre: "Endurance Recovery Compression", precio: 660, descripcion: "Manga larga de tejido de alta densidad con costuras planas de contraste." },
-      { categoria: "Deportivas", nombre: "SmashFlex Padel & Squash", precio: 550, descripcion: "Tejido micro-texturizado interno que evita que la tela se adhiera con el sudor." },
-      { categoria: "Deportivas", nombre: "RingSide Box-Cut Training", precio: 500, descripcion: "Corte amplio en torso con cuello acanalado grueso para movilidad explosiva." },
-      { categoria: "Deportivas", nombre: "Fairway Silent-Stretch Tech", precio: 680, descripcion: "Acabado mate silencioso y elasticidad rotacional para swing sin restricciones." },
-      { categoria: "Deportivas", nombre: "SolarShield UPF50+ Surf/Run", precio: 600, descripcion: "Bloqueo solar certificado UPF 50+ de secado instantáneo dentro y fuera del agua." },
-      { categoria: "Deportivas", nombre: "SculptFit Cotton-Elastane Gym", precio: 540, descripcion: "Corte ajustado en bíceps y pecho con caída recta en cintura para uso híbrido." },
-
-      // ==================== 2. FORMALES — POLOS (20 DISEÑOS DISTINTOS) ====================
-      { categoria: "Formales", nombre: "Polo Regent Piqué Clásica", precio: 690, descripcion: "Tejido piqué de doble trama con cuello acanalado indeformable y 2 botones de nácar." },
-      { categoria: "Formales", nombre: "Polo Savile Mercerizada", precio: 740, descripcion: "Algodón mercerizado de brillo sedoso y caída limpia para vestir bajo saco." },
-      { categoria: "Formales", nombre: "Polo Mayfair Tapeta Oculta", precio: 710, descripcion: "Diseño minimalista sin botones a la vista con corte sastre entallado." },
-      { categoria: "Formales", nombre: "Polo Kensington Manga Larga", precio: 790, descripcion: "Punto fino de algodón peinado con puños sastre abotonados." },
-      { categoria: "Formales", nombre: "Polo Belgravia Jersey Supima", precio: 750, descripcion: "Confeccionada en algodón Supima ultraliso de tacto frío y cuello estructurado." },
-      { categoria: "Formales", nombre: "Polo Mandarin Cuello Mao", precio: 680, descripcion: "Cuello mao limpio sin solapas con tapeta estrecha de 3 botones." },
-      { categoria: "Formales", nombre: "Polo Riviera Cuello Abierto", precio: 720, descripcion: "Cuello camisero abierto estilo italiano sin botones para eventos de día." },
-      { categoria: "Formales", nombre: "Polo Windsor Piqué Pesado", precio: 730, descripcion: "Gramaje alto de 240g totalmente opaco con aberturas laterales reforzadas." },
-      { categoria: "Formales", nombre: "Polo Bond Quarter-Zip", precio: 760, descripcion: "Cierre metálico discreto tono sobre tono en lugar de botonadura tradicional." },
-      { categoria: "Formales", nombre: "Polo Capri Lino-Algodón", precio: 770, descripcion: "Mezcla fresca de lino natural y algodón peinado con textura flamé sutil." },
-      { categoria: "Formales", nombre: "Polo Oxford Ribete Bicolor", precio: 700, descripcion: "Finas líneas contrastadas en el filo del cuello y puños con ajuste slim." },
-      { categoria: "Formales", nombre: "Polo Milan Interlock Satinado", precio: 740, descripcion: "Tejido interlock de doble cara que ofrece una superficie perfectamente lisa." },
-      { categoria: "Formales", nombre: "Polo Executive Easy-Iron", precio: 710, descripcion: "Acabado técnico antiarrugas ideal para viajes de negocios y jornadas largas." },
-      { categoria: "Formales", nombre: "Polo Giza 45 Algodón Egipcio", precio: 820, descripcion: "Fibra larga egipcia con botones de concha natural y costuras ocultas." },
-      { categoria: "Formales", nombre: "Polo PallMall Manga Larga Slim", precio: 810, descripcion: "Cuello con entretela interna que conserva la postura bajo blazer o suéter." },
-      { categoria: "Formales", nombre: "Polo Como Micro-Waffle", precio: 720, descripcion: "Tejido geométrico en relieve sutil que aporta textura ejecutiva moderna." },
-      { categoria: "Formales", nombre: "Polo Knightsbridge Monocromo", precio: 730, descripcion: "Teñido profundo de alta fijación con botones mate del mismo tono." },
-      { categoria: "Formales", nombre: "Polo St. James Cuello Camisero", precio: 760, descripcion: "Pie de cuello estructurado tipo camisa formal con comodidad de polo." },
-      { categoria: "Formales", nombre: "Polo Palermo Piqué Transpirable", precio: 690, descripcion: "Trama abierta de alta ventilación con corte anatómico en hombros." },
-      { categoria: "Formales", nombre: "Polo Westminster Bolsillo Oculto", precio: 700, descripcion: "Bolsillo integrado sin pespuntes visibles y caída sastre impecable." },
-
-      // ==================== 3. OVERSIZE (20 DISEÑOS DISTINTOS) ====================
-      { categoria: "Oversize", nombre: "Monolith Boxy 300g Heavy", precio: 620, descripcion: "Corte cuadrado arquitectónico, hombros caídos y cuello grueso de 3.2 cm." },
-      { categoria: "Oversize", nombre: "Brutalist Drop-Shoulder Tee", precio: 650, descripcion: "Algodón cardado extra grueso de caída rígida con costuras dobles." },
-      { categoria: "Oversize", nombre: "Cipher Acid-Wash Vintage", precio: 690, descripcion: "Lavado mineral artesanal pieza por pieza con efecto desgastado único." },
-      { categoria: "Oversize", nombre: "Drape Elbow-Sleeve Oversize", precio: 610, descripcion: "Mangas amplias que llegan al codo con cuerpo holgado pre-encogido." },
-      { categoria: "Oversize", nombre: "Volume Long-Sleeve Cuffed", precio: 720, descripcion: "Cuerpo extragrande con puños acanalados firmes que abomban la manga." },
-      { categoria: "Oversize", nombre: "Concrete Skate-Fit Triple Stitch", precio: 630, descripcion: "Triple costura reforzada en hombros y sisas diseñada para uso rudo." },
-      { categoria: "Oversize", nombre: "Pillar High-Mock Neck Tee", precio: 660, descripcion: "Cuello elevado tipo mock-neck de 4 cm con silueta relajada." },
-      { categoria: "Oversize", nombre: "Abyss Heavy Jersey 285g", precio: 640, descripcion: "Tejido cerrado de alta densidad con teñido reactivo profundo." },
-      { categoria: "Oversize", nombre: "Horizon Cropped Boxy Cut", precio: 620, descripcion: "Largo recortado a la altura del cinturón con amplitud lateral marcada." },
-      { categoria: "Oversize", nombre: "Solstice Sun-Faded Tee", precio: 680, descripcion: "Acabado desgastado por exposición solar con tacto suave vintage." },
-      { categoria: "Oversize", nombre: "Slit-Hem Step-Back Oversize", precio: 640, descripcion: "Aberturas laterales en el ruedo y espalda 3 cm más larga que el frente." },
-      { categoria: "Oversize", nombre: "GridWaffle Thermal Oversize", precio: 670, descripcion: "Tejido tipo waffle grueso de algodón con textura tridimensional." },
-      { categoria: "Oversize", nombre: "Obsidian Pigment-Dyed Tee", precio: 690, descripcion: "Teñido con pigmentos minerales que envejecen con carácter tras cada lavado." },
-      { categoria: "Oversize", nombre: "InsideOut Exposed Seam Tee", precio: 650, descripcion: "Costuras invertidas visibles en hombros y mangas estilo deconstruido." },
-      { categoria: "Oversize", nombre: "Bastion 290g Heavy Cotton", precio: 640, descripcion: "Cuello de canalé grueso indeformable con cuerpo amplio estructurado." },
-      { categoria: "Oversize", nombre: "Utility Pocket Gusset Oversize", precio: 670, descripcion: "Bolsillo cargo con fuelle tridimensional en el pecho." },
-      { categoria: "Oversize", nombre: "Frame Boxy Long-Sleeve", precio: 710, descripcion: "Manga larga sin puño de caída recta y hombros marcadamente caídos." },
-      { categoria: "Oversize", nombre: "Quarry Stone-Wash Heavy", precio: 680, descripcion: "Lavado enzimático con piedra volcánica para suavidad inmediata." },
-      { categoria: "Oversize", nombre: "RawLoom Unbleached Cotton", precio: 610, descripcion: "Algodón crudo sin teñir ni blanquear con motas naturales de la semilla." },
-      { categoria: "Oversize", nombre: "Archive 320g Ultra-Heavy", precio: 720, descripcion: "Nuestro gramaje máximo de 320g para una caída pesada de alta gama." },
-
-      // ==================== 4. BÁSICAS (20 DISEÑOS DISTINTOS) ====================
-      { categoria: "Básicas", nombre: "Foundation 100% Combed Cotton", precio: 420, descripcion: "Corte regular equilibrado en algodón peinado de 200g sin transparencias." },
-      { categoria: "Básicas", nombre: "Essential Crewneck 210g", precio: 440, descripcion: "Cuello redondo clásico con cinta de refuerzo interna de hombro a hombro." },
-      { categoria: "Básicas", nombre: "Everyday Melange Jersey", precio: 430, descripcion: "Hilado jaspeado suave de punto ligero para uso diario." },
-      { categoria: "Básicas", nombre: "PureForm Tagless Regular", precio: 450, descripcion: "Etiqueta serigrafiada en interior para cero roce y costuras limpias." },
-      { categoria: "Básicas", nombre: "Standard Straight-Hem Tee", precio: 440, descripcion: "Ruedo recto clásico con doble pespunte de alta resistencia." },
-      { categoria: "Básicas", nombre: "Pocket-Detail Classic Tee", precio: 470, descripcion: "Bolsillo frontal minimalista con corte ligeramente entallado en torso." },
-      { categoria: "Básicas", nombre: "Transition Long-Sleeve Basic", precio: 510, descripcion: "Manga larga ligera de 190g ideal como primera capa o prenda única." },
-      { categoria: "Básicas", nombre: "EcoWeave Organic Cotton", precio: 490, descripcion: "Algodón orgánico certificado con lavado enzimático ultrasuave." },
-      { categoria: "Básicas", nombre: "RibLock Collar Everyday", precio: 430, descripcion: "Cuello acanalado con 5% elastano para mantener su ajuste original." },
-      { categoria: "Básicas", nombre: "PreShrunk True-Fit Tee", precio: 440, descripcion: "Tratamiento térmico anti-encogimiento para conservar medidas exactas." },
-      { categoria: "Básicas", nombre: "Breeze 175g Summer Cotton", precio: 430, descripcion: "Tejido ligero transpirable diseñado para máxima frescura diaria." },
-      { categoria: "Básicas", nombre: "NeutralTone Soft-Touch", precio: 450, descripcion: "Acabado piel de durazno de tacto aterciopelado en corte regular." },
-      { categoria: "Básicas", nombre: "ColorLock Reactive Dye", precio: 460, descripcion: "Teñido reactivo de alta solidez que resiste decenas de lavadas." },
-      { categoria: "Básicas", nombre: "BaseLayer Slim Undershirt", precio: 390, descripcion: "Corte anatómico ceñido y largo extendido para usar fajada." },
-      { categoria: "Básicas", nombre: "TwoTone Raglan Everyday", precio: 480, descripcion: "Mangas raglán en contraste sutil con cuerpo de algodón suave." },
-      { categoria: "Básicas", nombre: "MidWeight 230g Supima", precio: 470, descripcion: "Grosor intermedio premium que aporta estructura sin perder suavidad." },
-      { categoria: "Básicas", nombre: "MatteFinish Carbon Tee", precio: 450, descripcion: "Acabado opaco sin brillo en punto compacto de algodón peinado." },
-      { categoria: "Básicas", nombre: "Relaxed-Cuff Long-Sleeve", precio: 520, descripcion: "Manga larga básica con terminación abierta sin resorte en muñeca." },
-      { categoria: "Básicas", nombre: "Contour-Shoulder Daily Tee", precio: 440, descripcion: "Costura de hombro adelantada 1.5 cm para mejor caída sobre el pecho." },
-      { categoria: "Básicas", nombre: "EnzymeWash Heritage Basic", precio: 450, descripcion: "Suavidad inmediata desde el primer uso con corte atemporal." },
-
-      // ==================== 5. GRÁFICAS (20 DISEÑOS DISTINTOS) ====================
-      { categoria: "Gráficas", nombre: "Kinetic Street-Art Screenprint", precio: 620, descripcion: "Serigrafía frontal multicolor en tintas plastisol de alta densidad." },
-      { categoria: "Gráficas", nombre: "Monogram Back-Print Geometry", precio: 650, descripcion: "Emblema minimalista en pecho y composición geométrica en espalda." },
-      { categoria: "Gráficas", nombre: "Yarn-Dyed Retro Stripes", precio: 590, descripcion: "Rayas horizontales tejidas directamente en el hilo con cuello ribeteado." },
-      { categoria: "Gráficas", nombre: "CyberType 3D Puff-Print", precio: 660, descripcion: "Tipografía futurista estampada en relieve tridimensional al tacto." },
-      { categoria: "Gráficas", nombre: "Distressed Archive Poster Tee", precio: 640, descripcion: "Gráfico estilo cartel retro con efecto craquelado sobre tela lavada." },
-      { categoria: "Gráficas", nombre: "Abstract Line-Art Waterbase", precio: 610, descripcion: "Ilustración artística impresa con tinta base agua transpirable." },
-      { categoria: "Gráficas", nombre: "Sundered ID Coordinates Tee", precio: 680, descripcion: "Emblema geométrico de la marca en pecho y coordenadas en espalda." },
-      { categoria: "Gráficas", nombre: "Noir Monolith Contrast Print", precio: 600, descripcion: "Arte gráfico de alto contraste en blanco y negro de líneas limpias." },
-      { categoria: "Gráficas", nombre: "Botanical Sketch High-Def", precio: 630, descripcion: "Ilustración botánica detallada impresa en alta resolución." },
-      { categoria: "Gráficas", nombre: "Blueprint Schematic Grid Tee", precio: 670, descripcion: "Diseño técnico inspirado en planos arquitectónicos y vectores." },
-      { categoria: "Gráficas", nombre: "Mineral Tie-Dye & Embroidery", precio: 650, descripcion: "Teñido artesanal controlado con logotipo bordado en el centro." },
-      { categoria: "Gráficas", nombre: "Halftone Photo-Frame Tee", precio: 640, descripcion: "Fotografía artística en trama de semitonos con marco tipográfico." },
-      { categoria: "Gráficas", nombre: "Satin-Stitch 3D Crest Tee", precio: 690, descripcion: "Emblema bordado de alta puntada en lugar de estampado impreso." },
-      { categoria: "Gráficas", nombre: "Breton Fine-Stripe Knit", precio: 580, descripcion: "Rayas marineras delgadas tejidas en algodón peinado suave." },
-      { categoria: "Gráficas", nombre: "Sleeve-Run Typography Long-Sleeve", precio: 720, descripcion: "Tipografía vertical estampada a lo largo de ambas mangas." },
-      { categoria: "Gráficas", nombre: "NightFlash Reflective Graphic", precio: 680, descripcion: "Estampado con microesferas reflectantes que brillan con luz directa." },
-      { categoria: "Gráficas", nombre: "Surreal Collage Screenprint", precio: 630, descripcion: "Composición gráfica contemporánea de 6 tintas serigráficas." },
-      { categoria: "Gráficas", nombre: "Micro-Emblem Chest Print", precio: 590, descripcion: "Gráfico minimalista de 4 cm ubicado en el cuadrante superior izquierdo." },
-      { categoria: "Gráficas", nombre: "Industrial Spec-Sheet Print", precio: 660, descripcion: "Ficha técnica industrial estampada en espalda con etiqueta tejida." },
-      { categoria: "Gráficas", nombre: "Founders Edition Numbered Tee", precio: 710, descripcion: "Gráfico conmemorativo de archivo con etiqueta numerada en ruedo." }
-    ];
-
-    const PRODUCTOS_INICIALES = CATALOGO_100_UNICO.map((item, idx) => {
-      const id = idx + 1;
-      const imgData = obtenerImagenDistinta(id, item.categoria);
-      return {
-        id: id,
-        codigo: `#${String(id).padStart(3, "0")}`,
-        categoria: item.categoria,
-        nombre: item.nombre,
-        precio: item.precio,
-        descripcion: item.descripcion,
-        imagen: imgData.url,
-        estiloImg: imgData.estilo
-      };
-    });
-
-    let productos = JSON.parse(localStorage.getItem("tienda_100_disenos_unicos_v6")) || PRODUCTOS_INICIALES;
-    let carrito = [];
-    let categoriaActual = "Todas";
-    let esAdmin = false;
-    let imagenActualBase64 = "";
-    let limiteVisible = 24;
-
-    function guardarEnNavegador() {
-      try {
-        localStorage.setItem("tienda_100_disenos_unicos_v6", JSON.stringify(productos));
-      } catch (e) {
-        alert("Memoria llena en el navegador. Usa imágenes más ligeras.");
-      }
-    }
-
-    function restaurarCatalogo100() {
-      if (confirm("¿Restaurar los 100 modelos originales con nombres, diseños e imágenes únicas?")) {
-        localStorage.removeItem("tienda_100_disenos_unicos_v6");
-        productos = [...PRODUCTOS_INICIALES];
-        renderizarCategorias();
-        reiniciarYFiltrar();
-      }
-    }
-
-    function accederAdmin() {
-      if (esAdmin) return;
-      const clave = prompt("Ingresa la contraseña de administrador:");
-      if (clave === CLAVE_ADMIN) {
-        esAdmin = true;
-        document.getElementById("barraAdmin").classList.add("activa");
-        filtrarProductos();
-      } else if (clave !== null) {
-        alert("Contraseña incorrecta.");
-      }
-    }
-
-    function cerrarModoAdmin() {
-      esAdmin = false;
-      document.getElementById("barraAdmin").classList.remove("activa");
-      filtrarProductos();
-    }
-
-    function procesarImagenSubida(event) {
-      const archivo = event.target.files[0];
-      if (!archivo) return;
-
-      const lector = new FileReader();
-      lector.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement("canvas");
-          const maxAncho = 600;
-          let ancho = img.width;
-          let alto = img.height;
-
-          if (ancho > maxAncho) {
-            alto = Math.round((alto * maxAncho) / ancho);
-            ancho = maxAncho;
-          }
-
-          canvas.width = ancho;
-          canvas.height = alto;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, ancho, alto);
-
-          imagenActualBase64 = canvas.toDataURL("image/jpeg", 0.8);
-          const preview = document.getElementById("vistaPrevia");
-          preview.src = imagenActualBase64;
-          preview.classList.add("visible");
-        };
-        img.src = e.target.result;
-      };
-      lector.readAsDataURL(archivo);
-    }
-
-    function abrirFormularioProducto(id = null) {
-      const modal = document.getElementById("modalFormulario");
-      const titulo = document.getElementById("tituloFormulario");
-      const preview = document.getElementById("vistaPrevia");
-      document.getElementById("formProducto").reset();
-
-      if (id) {
-        const prod = productos.find(p => p.id === id);
-        titulo.textContent = "Editar Prenda";
-        document.getElementById("prodId").value = prod.id;
-        document.getElementById("prodNombre").value = prod.nombre;
-        document.getElementById("prodCategoria").value = prod.categoria;
-        document.getElementById("prodPrecio").value = prod.precio;
-        document.getElementById("prodDescripcion").value = prod.descripcion;
-        
-        imagenActualBase64 = prod.imagen;
-        preview.src = prod.imagen;
-        preview.classList.add("visible");
-      } else {
-        titulo.textContent = "Nueva Prenda";
-        document.getElementById("prodId").value = "";
-        imagenActualBase64 = "";
-        preview.src = "";
-        preview.classList.remove("visible");
-      }
-
-      modal.classList.add("activo");
-    }
-
-    function cerrarFormularioProducto() {
-      document.getElementById("modalFormulario").classList.remove("activo");
-    }
-
-    function guardarProducto(event) {
-      event.preventDefault();
-      if (!imagenActualBase64) return alert("Por favor selecciona una foto para la prenda.");
-
-      const id = document.getElementById("prodId").value;
-      const nuevoProd = {
-        id: id ? Number(id) : Date.now(),
-        codigo: `#${String(productos.length + 1).padStart(3, "0")}`,
-        nombre: document.getElementById("prodNombre").value.trim(),
-        categoria: document.getElementById("prodCategoria").value.trim(),
-        precio: parseFloat(document.getElementById("prodPrecio").value),
-        descripcion: document.getElementById("prodDescripcion").value.trim(),
-        imagen: imagenActualBase64,
-        estiloImg: ""
-      };
-
-      if (id) {
-        const index = productos.findIndex(p => p.id === Number(id));
-        nuevoProd.codigo = productos[index].codigo;
-        productos[index] = nuevoProd;
-      } else {
-        productos.unshift(nuevoProd);
-      }
-
-      guardarEnNavegador();
-      cerrarFormularioProducto();
-      renderizarCategorias();
-      filtrarProductos();
-    }
-
-    function borrarProducto(id) {
-      if (confirm("¿Seguro que deseas eliminar esta prenda de la tienda?")) {
-        productos = productos.filter(p => p.id !== id);
-        guardarEnNavegador();
-        renderizarCategorias();
-        filtrarProductos();
-      }
-    }
-
-    function renderizarCategorias() {
-      const contenedor = document.getElementById("contenedorCategorias");
-      const categoriasUnicas = ["Todas", ...new Set(productos.map(p => p.categoria))];
-
-      if (!categoriasUnicas.includes(categoriaActual)) categoriaActual = "Todas";
-
-      contenedor.innerHTML = categoriasUnicas.map((cat, idx) => {
-        const cantidad = cat === "Todas" ? productos.length : productos.filter(p => p.categoria === cat).length;
-        const esActiva = cat === categoriaActual;
-        const claseBoton = esActiva ? 'btn-neon-purpura activo' : (idx % 2 === 0 ? 'btn-neon-cian' : 'btn-neon-purpura');
-        const etiqueta = cat === "Formales" ? `Formales / Polos (${cantidad})` : `${cat} (${cantidad})`;
-        return `
-          <button class="${claseBoton}" onclick="seleccionarCategoria('${cat}')">
-            ${etiqueta}
-          </button>
-        `;
-      }).join("");
-    }
-
-    function seleccionarCategoria(categoria) {
-      categoriaActual = categoria;
-      limiteVisible = 24;
-      renderizarCategorias();
-      filtrarProductos();
-    }
-
-    function reiniciarYFiltrar() {
-      limiteVisible = 24;
-      filtrarProductos();
-    }
-
-    function cargarMasProductos() {
-      limiteVisible += 24;
-      filtrarProductos();
-    }
-
-    function filtrarProductos() {
-      const textoBusqueda = document.getElementById("buscador").value.toLowerCase().trim();
-      const filtrados = productos.filter(prod => {
-        const coincideCategoria = categoriaActual === "Todas" || prod.categoria === categoriaActual;
-        const coincideTexto = prod.nombre.toLowerCase().includes(textoBusqueda) || 
-                              prod.descripcion.toLowerCase().includes(textoBusqueda) ||
-                              (prod.codigo && prod.codigo.toLowerCase().includes(textoBusqueda));
-        return coincideCategoria && coincideTexto;
-      });
-      renderizarProductos(filtrados);
-    }
-
-    function renderizarProductos(lista) {
-      const contenedor = document.getElementById("catalogo");
-      const zonaCargarMas = document.getElementById("zonaCargarMas");
-      const textoContador = document.getElementById("textoContadorCatalogo");
-
-      if (lista.length === 0) {
-        textoContador.textContent = "";
-        zonaCargarMas.innerHTML = "";
-        contenedor.innerHTML = `<div class="sin-resultados">No se encontraron prendas que coincidan con tu búsqueda.</div>`;
-        return;
-      }
-
-      const visibles = lista.slice(0, limiteVisible);
-      textoContador.textContent = `Mostrando ${visibles.length} de ${lista.length} diseños (${categoriaActual === 'Formales' ? 'Formales / Polos' : categoriaActual})`;
-
-      contenedor.innerHTML = visibles.map(prod => `
-        <div class="tarjeta">
-          <div class="tarjeta-img-box">
-            <img src="${prod.imagen}" alt="${prod.nombre}" style="${prod.estiloImg || ''}" loading="lazy">
-            <span class="badge-clasificacion">${prod.categoria === 'Formales' ? 'Formal • Polo' : prod.categoria}</span>
-            <span class="badge-numero">${prod.codigo || '#001'}</span>
-          </div>
-          <div class="info">
-            <h3>${prod.nombre}</h3>
-            <p>${prod.descripcion}</p>
-            <div class="precio-fila">
-              <div class="precio-bloque">
-                <small>Precio</small>
-                <span class="precio">$${prod.precio.toFixed(2)}</span>
-              </div>
-              <button class="btn-neon-cian btn-agregar-neon" onclick="agregarAlCarrito(${prod.id})">+ Agregar</button>
-            </div>
-            ${esAdmin ? `
-              <div class="controles-tarjeta-admin">
-                <button class="btn-neon-cian" onclick="abrirFormularioProducto(${prod.id})">✏️ Editar</button>
-                <button class="btn-neon-purpura" onclick="borrarProducto(${prod.id})">🗑️ Borrar</button>
-              </div>
-            ` : ''}
-          </div>
-        </div>
-      `).join("");
-
-      if (visibles.length < lista.length) {
-        const restantes = lista.length - visibles.length;
-        zonaCargarMas.innerHTML = `
-          <button class="btn-neon-purpura" onclick="cargarMasProductos()">
-            Cargar más diseños (${restantes} disponibles)
-          </button>
-        `;
-      } else {
-        zonaCargarMas.innerHTML = "";
-      }
-    }
-
-    function agregarAlCarrito(id) {
-      const producto = productos.find(p => p.id === id);
-      const existente = carrito.find(item => item.id === id);
-      if (existente) existente.cantidad++;
-      else carrito.push({ ...producto, cantidad: 1 });
-      actualizarCarrito();
-    }
-
-    function eliminarDelCarrito(id) {
-      carrito = carrito.filter(item => item.id !== id);
-      actualizarCarrito();
-    }
-
-    function actualizarCarrito() {
-      const lista = document.getElementById("listaCarrito");
-      const contador = document.getElementById("contador");
-      const totalEl = document.getElementById("totalPrecio");
-
-      const totalArticulos = carrito.reduce((sum, item) => sum + item.cantidad, 0);
-      const totalDinero = carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
-
-      contador.textContent = totalArticulos;
-      totalEl.textContent = `$${totalDinero.toFixed(2)}`;
-
-      if (carrito.length === 0) {
-        lista.innerHTML = "<p style='color:#64748b; text-align:center; margin-top:2rem;'>Tu carrito está vacío.</p>";
-        return;
-      }
-
-      lista.innerHTML = carrito.map(item => `
-        <div class="item-carrito">
-          <div>
-            <strong>${item.nombre}</strong><br>
-            <small>$${item.precio} x ${item.cantidad}</small>
-          </div>
-          <button class="btn-eliminar" onclick="eliminarDelCarrito(${item.id})">Quitar</button>
-        </div>
-      `).join("");
-    }
-
-    function toggleCarrito() {
-      document.getElementById("modalCarrito").classList.toggle("activo");
-    }
-
-    function enviarPedidoWhatsApp() {
-      if (carrito.length === 0) return alert("Agrega al menos una prenda.");
-      let mensaje = "Hola SUNDERED, me gustaría hacer el siguiente pedido:\n\n";
-      carrito.forEach(item => {
-        mensaje += `• ${item.cantidad}x ${item.nombre} ($${item.precio * item.cantidad})\n`;
-      });
-      const total = carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
-      mensaje += `\n*Total: $${total.toFixed(2)}*`;
-
-      window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`, "_blank");
-    }
-
-    function abrirWhatsAppDirecto() {
-      const mensaje = "Hola SUNDERED, tengo una consulta sobre sus playeras y polos.";
-      window.open(`https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`, "_blank");
-    }
-
-    renderizarCategorias();
-    filtrarProductos();
-    actualizarCarrito();
-  </script>
-</body>
-</html>
+      if (categoria === "Deportivas") {
+        // 10 DISEÑOS DEPORTIVOS ESPECÍFICOS (FÚTBOL, BÁSQUETBOL, AMERICANO, BÉISBOL, TENIS, ETC.)
+        const deportes10 = [
+          // 1. Fútbol Franjas Verticales + Escudo + Dorsal 10
+          `
+            <path d="M104,74 L138,56 L182,56 L216,74 L250,126 L220,144 L204,116 L204,254 L116,254 L116,116 L100,144 L70,126 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <rect x="132" y="64" width="12" height="190" fill="${p.acento}" opacity="0.7"/>
+            <rect x="154" y="68" width="12" height="186" fill="${p.acento}" opacity="0.7"/>
+            <rect x="176" y="64" width="12" height="190" fill="${p.acento}" opacity="0.7"/>
+            <polygon points="138,56 160,76 182,56" fill="none" stroke="${p.trazo}" stroke-width="4"/>
+            <circle cx="180" cy="108" r="8" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2"/>
+            <text x="160" y="185" text-anchor="middle" fill="${p.trazo}" font-weight="900" font-size="38">10</text>
+          `,
+          // 2. Básquetbol Sin Mangas (Tank Top) + Cuello en V + Ribetes Laterales + #23
+          `
+            <path d="M124,56 L138,56 L160,84 L182,56 L196,56 L208,118 L208,254 L112,254 L112,118 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.5"/>
+            <path d="M138,56 L160,84 L182,56" fill="none" stroke="${p.acento}" stroke-width="5"/>
+            <line x1="115" y1="120" x2="115" y2="254" stroke="${p.acento}" stroke-width="5"/>
+            <line x1="205" y1="120" x2="205" y2="254" stroke="${p.acento}" stroke-width="5"/>
+            <text x="160" y="176" text-anchor="middle" fill="${p.acento}" font-weight="900" font-size="40">23</text>
+          `,
+          // 3. Fútbol Clásico Franja Diagonal (Banda Cruzada) + Cuello Polo Deportivo
+          `
+            <path d="M104,74 L138,56 L182,56 L216,74 L250,126 L220,144 L204,116 L204,254 L116,254 L116,116 L100,144 L70,126 Z" fill="${p.tela}" stroke="${p.trazo}" stroke-width="2.2"/>
+            <polygon points="116,95 204,215 204,245 116,125" fill="${p.acento}"/>
+            <path d="M138,56 Q160,76 182,56" fill="none" stroke="${p.acento}" stroke-width="5"/>
+            <circle cx="178" cy="106" r="7" fill="${p.acento}"/>
+          `,
+          // 4. Básquetbol Hardwood Franja Horizontal en Pecho + Tipografía Hoops
+          `
+            <path d="M122,56 L138,56 L160,80 L182,56 L198,56 L210,120 L210,254 L1
