@@ -140,7 +140,7 @@
       box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
     }
 
-    /* Iconos Derecha del Header (Perfil y Carrito Neón) */
+    /* Iconos Derecha del Header */
     .acciones-header {
       display: flex;
       align-items: center;
@@ -213,7 +213,15 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 0.8rem;
-      margin-bottom: 2.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .contador-catalogo {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 1.8rem;
+      font-weight: 600;
     }
 
     .grid-productos {
@@ -242,13 +250,19 @@
       font-weight: 800;
       margin-bottom: 0.3rem;
     }
-    .info h3 { font-size: 1.1rem; margin-bottom: 0.4rem; color: #0f172a; }
-    .info p { font-size: 0.88rem; color: #64748b; margin-bottom: 1rem; flex-grow: 1; line-height: 1.4; }
+    .info h3 { font-size: 1.05rem; margin-bottom: 0.4rem; color: #0f172a; }
+    .info p { font-size: 0.86rem; color: #64748b; margin-bottom: 1rem; flex-grow: 1; line-height: 1.4; }
     .precio-fila { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 0.8rem; border-top: 1px solid #f1f5f9; }
-    .precio { font-size: 1.25rem; font-weight: 800; color: #0f172a; }
+    .precio { font-size: 1.2rem; font-weight: 800; color: #0f172a; }
     .btn-agregar-neon {
       padding: 0.45rem 1.15rem;
       font-size: 0.85rem;
+    }
+
+    .zona-cargar-mas {
+      display: flex;
+      justify-content: center;
+      margin-top: 2.5rem;
     }
 
     /* Controles Admin en cada tarjeta */
@@ -316,7 +330,7 @@
     <span>🛠️ <strong>Modo Administrador Activo</strong></span>
     <div class="acciones-admin">
       <button class="btn-neon-cian" onclick="abrirFormularioProducto()">+ Nuevo Producto</button>
-      <button class="btn-neon-purpura" onclick="exportarCodigoProductos()">📋 Copiar código</button>
+      <button class="btn-neon-purpura" onclick="restaurarCatalogo500()">🔄 Restaurar 500 productos</button>
       <button class="btn-neon-cian" style="border-color: #ef4444; box-shadow: 0 0 10px rgba(239,68,68,0.4);" onclick="cerrarModoAdmin()">Salir</button>
     </div>
   </div>
@@ -338,7 +352,7 @@
 
     <div class="buscador-header">
       <span>🔍</span>
-      <input type="text" id="buscador" placeholder="Search" oninput="filtrarProductos()">
+      <input type="text" id="buscador" placeholder="Buscar entre 500 artículos..." oninput="reiniciarYFiltrar()">
     </div>
 
     <div class="acciones-header">
@@ -395,7 +409,9 @@
   <!-- CATÁLOGO DE PRODUCTOS -->
   <main class="contenedor" id="seccion-productos">
     <div class="filtros-categorias" id="contenedorCategorias"></div>
+    <p class="contador-catalogo" id="textoContadorCatalogo"></p>
     <div class="grid-productos" id="catalogo"></div>
+    <div class="zona-cargar-mas" id="zonaCargarMas"></div>
   </main>
 
   <!-- BOTÓN FLOTANTE NEÓN INFERIOR DERECHO -->
@@ -469,180 +485,151 @@
     const TELEFONO_WHATSAPP = "5213300000000"; 
     const CLAVE_ADMIN = "admin123";
 
-    const PRODUCTOS_INICIALES = [
-      {
-        id: 1,
-        nombre: "Tenis Urbanos Chunky Blanco/Negro",
-        categoria: "Calzado",
-        descripcion: "Suela gruesa de alto impacto con acabados en piel sintética premium.",
-        precio: 1450,
-        imagen: "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&q=80"
-      },
-      {
-        id: 2,
-        nombre: "Sudadera Oversize Heavyweight",
-        categoria: "Ropa",
-        descripcion: "Algodón de 450g con corte holgado streetwear y capucha doble.",
-        precio: 980,
-        imagen: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80"
-      },
-      {
-        id: 3,
-        nombre: "Chamarra Bomber Táctica Negra",
-        categoria: "Ropa",
-        descripcion: "Repelente al agua con bolsillos utilitarios en manga y cierre metálico.",
-        precio: 1650,
-        imagen: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80"
-      },
-      {
-        id: 4,
-        nombre: "Lentes de Sol Futuristas Shield",
-        categoria: "Accesorios",
-        descripcion: "Armazón ligero en policarbonato con mica espejada protección UV400.",
-        precio: 620,
-        imagen: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&q=80"
-      },
-      {
-        id: 5,
-        nombre: "Bolsa Cruzada Crossbody Techwear",
-        categoria: "Accesorios",
-        descripcion: "Correa ajustable de liberación rápida y compartimentos ocultos.",
-        precio: 750,
-        imagen: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80"
-      },
-      {
-        id: 6,
-        nombre: "Reloj Cronógrafo Acero Negro",
-        categoria: "Accesorios",
-        descripcion: "Caja de 42mm en acero inoxidable mate resistente al agua.",
-        precio: 1890,
-        imagen: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80"
-      },
-      {
-        id: 7,
-        nombre: "Gorra Dad Hat Minimalista",
-        categoria: "Accesorios",
-        descripcion: "Algodón lavado con broche metálico trasero y visera curva.",
-        precio: 420,
-        imagen: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&q=80"
-      },
-      {
-        id: 8,
-        nombre: "Tenis High-Top Retro Azul",
-        categoria: "Calzado",
-        descripcion: "Corte alto con soporte acolchado en tobillo y suela antiderrapante.",
-        precio: 1720,
-        imagen: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80"
-      },
-      {
-        id: 9,
-        nombre: "Pantalón Cargo Multibolsillos",
-        categoria: "Ropa",
-        descripcion: "Corte recto relajado con cintas ajustables en tobillo y tela ripstop.",
-        precio: 1150,
-        imagen: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&q=80"
-      },
-      {
-        id: 10,
-        nombre: "Audífonos Diadema Studio Pro",
-        categoria: "Tech & Audio",
-        descripcion: "Cancelación activa de ruido, bajos profundos y 30h de batería.",
-        precio: 2100,
-        imagen: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80"
-      },
-      {
-        id: 11,
-        nombre: "Chamarra Mezclilla Vintage Wash",
-        categoria: "Ropa",
-        descripcion: "Mezclilla rígida de 14oz con lavado ácido y botones metálicos.",
-        precio: 1380,
-        imagen: "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=600&q=80"
-      },
-      {
-        id: 12,
-        nombre: "Mochila Urbana Impermeable 25L",
-        categoria: "Accesorios",
-        descripcion: "Cierres sellados contra lluvia y funda acolchada para laptop de 16\".",
-        precio: 1290,
-        imagen: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80"
-      },
-      {
-        id: 13,
-        nombre: "Playera Boxy Fit Estampado Back",
-        categoria: "Ropa",
-        descripcion: "Cuello alto acanalado, caída hombros caídos y tela 100% algodón.",
-        precio: 540,
-        imagen: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80"
-      },
-      {
-        id: 14,
-        nombre: "Botas Urbanas Suela Track",
-        categoria: "Calzado",
-        descripcion: "Piel vegana resistente con plataforma dentada y cierre lateral.",
-        precio: 1950,
-        imagen: "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=600&q=80"
-      },
-      {
-        id: 15,
-        nombre: "Cadena Eslabón Cubano Plata",
-        categoria: "Joyería",
-        descripcion: "Acero quirúrgico 316L inoxidable de 8mm, no pierde brillo.",
-        precio: 490,
-        imagen: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80"
-      },
-      {
-        id: 16,
-        nombre: "Anillo Geométrico Acero Negro",
-        categoria: "Joyería",
-        descripcion: "Diseño facetado minimalista con acabado cepillado mate.",
-        precio: 350,
-        imagen: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80"
-      },
-      {
-        id: 17,
-        nombre: "Smartwatch Deportivo AMOLED",
-        categoria: "Tech & Audio",
-        descripcion: "Pantalla curva siempre encendida, monitor cardíaco y correa silicón.",
-        precio: 1790,
-        imagen: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80"
-      },
-      {
-        id: 18,
-        nombre: "Gorro Beanie Tejido Acanalado",
-        categoria: "Accesorios",
-        descripcion: "Punto grueso suave de ajuste corto estilo pescador moderno.",
-        precio: 320,
-        imagen: "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=600&q=80"
-      },
-      {
-        id: 19,
-        nombre: "Chaleco Acolchado Puffer Negro",
-        categoria: "Ropa",
-        descripcion: "Relleno térmico ultraligero ideal para usar sobre sudaderas.",
-        precio: 1190,
-        imagen: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80"
-      },
-      {
-        id: 20,
-        nombre: "Tenis Running Ligero Carbono",
-        categoria: "Calzado",
-        descripcion: "Malla respirable de ingeniería con amortiguación reactiva.",
-        precio: 1580,
-        imagen: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&q=80"
-      }
-    ];
+    // =========================================================================
+    // GENERADOR DE 100 ARTÍCULOS POR CADA CLASIFICACIÓN (500 ARTÍCULOS TOTALES)
+    // =========================================================================
+    function generarCatalogoMasivo() {
+      const basesPorCategoria = {
+        "Calzado": {
+          modelos: [
+            "Tenis Urbanos Chunky", "Sneakers High-Top Retro", "Botas Urbanas Suela Track",
+            "Tenis Running Carbono", "Tenis Skate Gamuza", "Botines Chelsea Cuero",
+            "Tenis Minimalistas Low", "Sneakers Futuristas Air", "Mocasines Suela Gruesa",
+            "Tenis Deportivos Knit"
+          ],
+          fotos: [
+            "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=600&q=80",
+            "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80",
+            "https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=600&q=80",
+            "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&q=80",
+            "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=600&q=80",
+            "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&q=80"
+          ],
+          descBase: "Suela antiderrapante de alta resistencia, plantilla ergonómica y acabados premium",
+          precioMin: 1150
+        },
+        "Ropa": {
+          modelos: [
+            "Sudadera Oversize Heavyweight", "Chamarra Bomber Táctica", "Pantalón Cargo Ripstop",
+            "Chamarra Mezclilla Wash", "Playera Boxy Fit", "Chaleco Acolchado Puffer",
+            "Hoodie Zip-Up Street", "Jeans Baggy Fit", "Sobrecamisa Franela Gruesa",
+            "Pants Deportivo Tech"
+          ],
+          fotos: [
+            "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600&q=80",
+            "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80",
+            "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&q=80",
+            "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=600&q=80",
+            "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=80",
+            "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600&q=80"
+          ],
+          descBase: "Corte streetwear moderno con costuras reforzadas y tejido respirable de alto gramaje",
+          precioMin: 590
+        },
+        "Accesorios": {
+          modelos: [
+            "Lentes de Sol Futuristas", "Bolsa Cruzada Techwear", "Gorra Dad Hat Minimalista",
+            "Mochila Urbana Impermeable", "Gorro Beanie Acanalado", "Cinturón Táctico Hebilla Metal",
+            "Cartera Tarjetero RFID", "Lentes Armazón Transparente", "Bandolera Compacta Nylon",
+            "Gorra Snapback Bordada"
+          ],
+          fotos: [
+            "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&q=80",
+            "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600&q=80",
+            "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&q=80",
+            "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&q=80",
+            "https://images.unsplash.com/photo-1576871337622-98d48d1cf531?w=600&q=80"
+          ],
+          descBase: "Diseño funcional resistente al uso diario con detalles metálicos y acabados mate",
+          precioMin: 350
+        },
+        "Joyería": {
+          modelos: [
+            "Cadena Eslabón Cubano", "Anillo Geométrico Acero", "Pulsera Eslabones Gruesos",
+            "Collar Dije Cristal Azul", "Anillo Sello Minimalista", "Cadena Figaro Plata",
+            "Brazalete Rígido Negro", "Aretes Arracadas Acero", "Collar Doble Capa",
+            "Anillo Facetado Titanio"
+          ],
+          fotos: [
+            "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=80",
+            "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80",
+            "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600&q=80",
+            "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=80"
+          ],
+          descBase: "Acero quirúrgico 316L inoxidable hipoalergénico resistente al agua y sudor",
+          precioMin: 320
+        },
+        "Tech & Audio": {
+          modelos: [
+            "Audífonos Diadema Studio", "Smartwatch Deportivo AMOLED", "Reloj Cronógrafo Acero",
+            "Audífonos In-Ear TWS", "Bocina Portátil Neón", "Reloj Digital Retro",
+            "Audífonos Gamer Inalámbricos", "Smartband Fitness Pro", "Powerbank Magnético Slim",
+            "Reloj Minimalista Cuarzo"
+          ],
+          fotos: [
+            "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&q=80",
+            "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&q=80",
+            "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80",
+            "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&q=80"
+          ],
+          descBase: "Tecnología de última generación con batería de larga duración y diseño ergonómico",
+          precioMin: 1290
+        }
+      };
 
-    let productos = JSON.parse(localStorage.getItem("tienda_productos_v2")) || PRODUCTOS_INICIALES;
+      const ediciones = [
+        "Edición Core", "Obsidian", "Cyber Blue", "Shadow", "Carbon",
+        "Apex", "Stealth", "Vortex", "Neon", "Phantom"
+      ];
+
+      const listaCompleta = [];
+      let idGlobal = 1;
+
+      for (const [categoria, datos] of Object.entries(basesPorCategoria)) {
+        // Genera exactamente 100 artículos por cada categoría
+        for (let i = 0; i < 100; i++) {
+          const modelo = datos.modelos[i % datos.modelos.length];
+          const edicion = ediciones[Math.floor(i / datos.modelos.length) % ediciones.length];
+          const foto = datos.fotos[i % datos.fotos.length];
+          const numeroSerie = String(i + 1).padStart(3, "0");
+          const precioCalculado = datos.precioMin + ((i % 10) * 85);
+
+          listaCompleta.push({
+            id: idGlobal++,
+            nombre: `${modelo} ${edicion} #${numeroSerie}`,
+            categoria: categoria,
+            descripcion: `${datos.descBase}. Serie limitada ${edicion}.`,
+            precio: precioCalculado,
+            imagen: foto
+          });
+        }
+      }
+
+      return listaCompleta;
+    }
+
+    const PRODUCTOS_INICIALES = generarCatalogoMasivo();
+    let productos = JSON.parse(localStorage.getItem("tienda_productos_500")) || PRODUCTOS_INICIALES;
     let carrito = [];
     let categoriaActual = "Todas";
     let esAdmin = false;
     let imagenActualBase64 = "";
+    let limiteVisible = 24; // Muestra de 24 en 24 para que la página sea ultra rápida
 
     function guardarEnNavegador() {
       try {
-        localStorage.setItem("tienda_productos_v2", JSON.stringify(productos));
+        localStorage.setItem("tienda_productos_500", JSON.stringify(productos));
       } catch (e) {
-        alert("Memoria llena en el navegador. Intenta borrar productos antiguos o usar imágenes más ligeras.");
+        alert("Memoria llena en el navegador. Usa imágenes más ligeras.");
+      }
+    }
+
+    function restaurarCatalogo500() {
+      if (confirm("¿Restaurar los 500 productos originales (100 por categoría)?")) {
+        localStorage.removeItem("tienda_productos_500");
+        productos = generarCatalogoMasivo();
+        renderizarCategorias();
+        reiniciarYFiltrar();
       }
     }
 
@@ -748,7 +735,7 @@
         const index = productos.findIndex(p => p.id === Number(id));
         productos[index] = nuevoProd;
       } else {
-        productos.push(nuevoProd);
+        productos.unshift(nuevoProd);
       }
 
       guardarEnNavegador();
@@ -766,13 +753,6 @@
       }
     }
 
-    function exportarCodigoProductos() {
-      const codigo = `const PRODUCTOS_INICIALES = ${JSON.stringify(productos, null, 2)};`;
-      navigator.clipboard.writeText(codigo).then(() => {
-        alert("¡Código copiado al portapapeles!\n\nPara hacer permanentes los cambios al subir tu página, reemplaza 'const PRODUCTOS_INICIALES = [...];' en tu archivo index.html.");
-      });
-    }
-
     function renderizarCategorias() {
       const contenedor = document.getElementById("contenedorCategorias");
       const categoriasUnicas = ["Todas", ...new Set(productos.map(p => p.categoria))];
@@ -780,11 +760,12 @@
       if (!categoriasUnicas.includes(categoriaActual)) categoriaActual = "Todas";
 
       contenedor.innerHTML = categoriasUnicas.map((cat, idx) => {
+        const cantidad = cat === "Todas" ? productos.length : productos.filter(p => p.categoria === cat).length;
         const esActiva = cat === categoriaActual;
         const claseBoton = esActiva ? 'btn-neon-purpura activo' : (idx % 2 === 0 ? 'btn-neon-cian' : 'btn-neon-purpura');
         return `
           <button class="${claseBoton}" onclick="seleccionarCategoria('${cat}')">
-            ${cat}
+            ${cat} (${cantidad})
           </button>
         `;
       }).join("");
@@ -792,7 +773,18 @@
 
     function seleccionarCategoria(categoria) {
       categoriaActual = categoria;
+      limiteVisible = 24;
       renderizarCategorias();
+      filtrarProductos();
+    }
+
+    function reiniciarYFiltrar() {
+      limiteVisible = 24;
+      filtrarProductos();
+    }
+
+    function cargarMasProductos() {
+      limiteVisible += 24;
       filtrarProductos();
     }
 
@@ -809,14 +801,22 @@
 
     function renderizarProductos(lista) {
       const contenedor = document.getElementById("catalogo");
+      const zonaCargarMas = document.getElementById("zonaCargarMas");
+      const textoContador = document.getElementById("textoContadorCatalogo");
+
       if (lista.length === 0) {
+        textoContador.textContent = "";
+        zonaCargarMas.innerHTML = "";
         contenedor.innerHTML = `<div class="sin-resultados">No se encontraron productos que coincidan con tu búsqueda.</div>`;
         return;
       }
 
-      contenedor.innerHTML = lista.map(prod => `
+      const visibles = lista.slice(0, limiteVisible);
+      textoContador.textContent = `Mostrando ${visibles.length} de ${lista.length} artículos en ${categoriaActual}`;
+
+      contenedor.innerHTML = visibles.map(prod => `
         <div class="tarjeta">
-          <img src="${prod.imagen}" alt="${prod.nombre}">
+          <img src="${prod.imagen}" alt="${prod.nombre}" loading="lazy">
           <div class="info">
             <span class="etiqueta-cat">${prod.categoria}</span>
             <h3>${prod.nombre}</h3>
@@ -834,6 +834,17 @@
           </div>
         </div>
       `).join("");
+
+      if (visibles.length < lista.length) {
+        const restantes = lista.length - visibles.length;
+        zonaCargarMas.innerHTML = `
+          <button class="btn-neon-purpura" onclick="cargarMasProductos()">
+            Cargar más artículos (${restantes} disponibles)
+          </button>
+        `;
+      } else {
+        zonaCargarMas.innerHTML = "";
+      }
     }
 
     function agregarAlCarrito(id) {
@@ -898,7 +909,7 @@
     }
 
     renderizarCategorias();
-    renderizarProductos(productos);
+    filtrarProductos();
     actualizarCarrito();
   </script>
 </body>
