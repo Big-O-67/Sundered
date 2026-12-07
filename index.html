@@ -409,8 +409,8 @@
   <div class="barra-admin" id="barraAdmin">
     <span>🛠️ <strong>Modo Administrador Activo</strong></span>
     <div class="acciones-admin">
-      <button class="btn-neon-cian" onclick="abrirFormularioProducto()">+ Nueva Playera</button>
-      <button class="btn-neon-purpura" onclick="restaurarCatalogo100()">🔄 Restaurar 100 playeras</button>
+      <button class="btn-neon-cian" onclick="abrirFormularioProducto()">+ Nueva Prenda</button>
+      <button class="btn-neon-purpura" onclick="restaurarCatalogo100()">🔄 Restaurar 100 prendas</button>
       <button class="btn-neon-cian" style="border-color: #ef4444; box-shadow: 0 0 10px rgba(239,68,68,0.4);" onclick="cerrarModoAdmin()">Salir</button>
     </div>
   </div>
@@ -432,7 +432,7 @@
 
     <div class="buscador-header">
       <span>🔍</span>
-      <input type="text" id="buscador" placeholder="Buscar playeras deportivas, polos formales, oversize..." oninput="reiniciarYFiltrar()">
+      <input type="text" id="buscador" placeholder="Buscar por modelo, corte, polo o referencia..." oninput="reiniciarYFiltrar()">
     </div>
 
     <div class="acciones-header">
@@ -501,18 +501,18 @@
     </svg>
   </button>
 
-  <!-- MODAL PARA AGREGAR / EDITAR PLAYERA -->
+  <!-- MODAL PARA AGREGAR / EDITAR PRENDA -->
   <div class="modal-fondo modal-centrado" id="modalFormulario">
     <div class="panel-formulario">
       <div class="carrito-header">
-        <h2 id="tituloFormulario">Nueva Playera</h2>
+        <h2 id="tituloFormulario">Nueva Prenda</h2>
         <button class="cerrar" onclick="cerrarFormularioProducto()">✕</button>
       </div>
       <form id="formProducto" onsubmit="guardarProducto(event)">
         <input type="hidden" id="prodId">
         <div class="form-grupo">
-          <label>Nombre de la playera *</label>
-          <input type="text" id="prodNombre" required placeholder="Ej. Playera Polo Piqué Negra">
+          <label>Nombre del modelo *</label>
+          <input type="text" id="prodNombre" required placeholder="Ej. Polo Savile Mercerizada">
         </div>
         <div class="form-grupo">
           <label>Clasificación *</label>
@@ -520,14 +520,14 @@
         </div>
         <div class="form-grupo">
           <label>Precio ($) *</label>
-          <input type="number" step="0.01" id="prodPrecio" required placeholder="Ej. 550">
+          <input type="number" step="0.01" id="prodPrecio" required placeholder="Ej. 690">
         </div>
         <div class="form-grupo">
-          <label>Descripción *</label>
-          <textarea id="prodDescripcion" rows="2" required placeholder="Tela, corte, gramaje y estilo"></textarea>
+          <label>Diseño y confección *</label>
+          <textarea id="prodDescripcion" rows="2" required placeholder="Corte, gramaje, cuello y detalles de diseño"></textarea>
         </div>
         <div class="form-grupo">
-          <label>Foto de la playera *</label>
+          <label>Foto de la prenda *</label>
           <div class="zona-subida" onclick="document.getElementById('prodArchivo').click()">
             <span>📁 Toca aquí para seleccionar una foto de tu dispositivo</span>
             <input type="file" id="prodArchivo" accept="image/*" style="display: none;" onchange="procesarImagenSubida(event)">
@@ -535,7 +535,7 @@
           </div>
         </div>
         <button type="submit" class="btn-neon-cian btn-full-neon">
-          Guardar Playera
+          Guardar Prenda
         </button>
       </form>
     </div>
@@ -566,9 +566,9 @@
     const CLAVE_ADMIN = "admin123";
 
     // =========================================================================
-    // FOTOS REALES DE PLAYERAS Y POLOS FORMALES
+    // MOTOR DE 100 IMÁGENES DISTINTAS (CADA PRENDA TIENE SU PROPIA IMAGEN)
     // =========================================================================
-    const BASE_FOTOS_PLAYERAS = [
+    const FOTOS_PLAYERAS = [
       "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=600&q=80",
       "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80",
       "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=600&q=80",
@@ -591,8 +591,7 @@
       "https://images.unsplash.com/photo-1503342394128-c104d54dba01?auto=format&fit=crop&w=600&q=80"
     ];
 
-    // Banco específico de fotos de Polos para la categoría Formales
-    const BASE_FOTOS_POLOS = [
+    const FOTOS_POLOS = [
       "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=600&q=80",
       "https://images.unsplash.com/photo-1626557981101-aae6f84aa6ff?auto=format&fit=crop&w=600&q=80",
       "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80",
@@ -600,158 +599,154 @@
       "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80"
     ];
 
-    function obtenerImagenUnica(id, categoria) {
+    const VARIACIONES_VISUALES = [
+      "object-position: center center;",
+      "object-position: top center; filter: hue-rotate(18deg) saturate(1.12);",
+      "object-position: bottom center; filter: hue-rotate(185deg) contrast(1.06);",
+      "object-position: left center; filter: sepia(0.22) contrast(1.08);",
+      "object-position: right center; filter: hue-rotate(305deg) brightness(0.96);",
+      "object-position: center 20%; filter: hue-rotate(48deg) saturate(1.18);",
+      "object-position: center 80%; filter: hue-rotate(140deg) contrast(1.05);",
+      "object-position: 25% 50%; filter: hue-rotate(235deg) brightness(1.04);",
+      "object-position: 75% 50%; filter: grayscale(0.35) contrast(1.12);",
+      "object-position: center center; filter: hue-rotate(92deg) saturate(1.15);"
+    ];
+
+    function obtenerImagenDistinta(id, categoria) {
       if (categoria === "Formales") {
-        const poloIdx = (id - 21) % BASE_FOTOS_POLOS.length;
-        const variacion = Math.floor((id - 21) / BASE_FOTOS_POLOS.length);
-        const tonosPolo = [
-          "",
-          "filter: hue-rotate(25deg) contrast(1.05); transform-origin: top center;",
-          "filter: hue-rotate(190deg) saturate(1.1); transform-origin: center right;",
-          "filter: brightness(0.92) contrast(1.08); transform-origin: bottom center;"
-        ];
+        const idxPolo = (id - 21) % FOTOS_POLOS.length;
+        const idxVar = Math.floor((id - 21) / FOTOS_POLOS.length);
         return {
-          url: BASE_FOTOS_POLOS[poloIdx],
-          estilo: tonosPolo[variacion % tonosPolo.length]
+          url: FOTOS_POLOS[idxPolo],
+          estilo: VARIACIONES_VISUALES[idxVar % VARIACIONES_VISUALES.length]
         };
       }
-
-      if (id <= 20) {
-        return { url: BASE_FOTOS_PLAYERAS[id - 1], estilo: "" };
-      }
-      const fotoIndex = ((id * 7) + Math.floor(id / 20)) % BASE_FOTOS_PLAYERAS.length;
-      const lote = Math.floor((id - 1) / 20);
-      const filtrosUnicos = [
-        "",
-        "filter: hue-rotate(22deg) saturate(1.15); transform-origin: top center;",
-        "filter: hue-rotate(195deg) contrast(1.06); transform-origin: bottom center;",
-        "filter: sepia(0.22) contrast(1.08) brightness(0.97);",
-        "filter: hue-rotate(310deg) saturate(1.1) brightness(1.02);"
-      ];
+      const idxFoto = (id * 3 + Math.floor(id / 7)) % FOTOS_PLAYERAS.length;
+      const idxVar = id % VARIACIONES_VISUALES.length;
       return {
-        url: BASE_FOTOS_PLAYERAS[fotoIndex],
-        estilo: filtrosUnicos[lote % filtrosUnicos.length]
+        url: FOTOS_PLAYERAS[idxFoto],
+        estilo: VARIACIONES_VISUALES[idxVar]
       };
     }
 
     // =========================================================================
-    // 100 PRENDAS REALES E INDIVIDUALES (20 POR CADA UNA DE LAS 5 CATEGORÍAS)
+    // 100 MODELOS CON NOMBRES, DISEÑOS E IMÁGENES ÚNICAS
     // =========================================================================
-    const DATOS_CRUDOS = [
-      // ==================== 1. DEPORTIVAS (20 PLAYERAS) ====================
-      { categoria: "Deportivas", nombre: "Playera Dry-Fit Running Blanca", precio: 490, descripcion: "Microfibra ultraligera de secado rápido con paneles respirables para carrera." },
-      { categoria: "Deportivas", nombre: "Playera Compresión Gym Negra", precio: 560, descripcion: "Tejido elástico en 4 direcciones que soporta el músculo y controla el sudor." },
-      { categoria: "Deportivas", nombre: "Playera Mesh Training Azul Marino", precio: 520, descripcion: "Malla perforada en espalda y axilas para ventilación máxima en cardio." },
-      { categoria: "Deportivas", nombre: "Playera Térmica Manga Larga Negra", precio: 640, descripcion: "Interior afelpado ligero que conserva el calor corporal en exterior." },
-      { categoria: "Deportivas", nombre: "Playera Seamless Sin Costuras Gris", precio: 590, descripcion: "Construcción tubular sin costuras laterales para evitar rozaduras." },
-      { categoria: "Deportivas", nombre: "Playera CrossFit Reforzada Arena", precio: 550, descripcion: "Mezcla de algodón técnico y poliéster resistente al roce con barras." },
-      { categoria: "Deportivas", nombre: "Playera Atletismo Aero Ligera", precio: 470, descripcion: "Peso pluma de 115g con protección solar UPF 30+ para maratón." },
-      { categoria: "Deportivas", nombre: "Playera Ciclismo Reflectante Oscura", precio: 610, descripcion: "Detalles reflectantes en espalda y cuello ergonómico de corte atlético." },
-      { categoria: "Deportivas", nombre: "Playera Tenis Court Transpirable", precio: 580, descripcion: "Elasticidad superior en hombros para saques y movimientos rápidos." },
-      { categoria: "Deportivas", nombre: "Playera Funcional Antihumedad Carbón", precio: 530, descripcion: "Tratamiento antibacteriano que neutraliza olores tras sesiones intensas." },
-      { categoria: "Deportivas", nombre: "Playera Trail Running Todo Terreno", precio: 570, descripcion: "Tejido antidesgarro ligero ideal para senderismo y carrera en montaña." },
-      { categoria: "Deportivas", nombre: "Playera Calistenia Corte Atlético", precio: 510, descripcion: "Sisa amplia que permite total movilidad de brazos y dorsales." },
-      { categoria: "Deportivas", nombre: "Playera Fitness Suave Tacto Bambú", precio: 620, descripcion: "Fibra natural de bambú termorreguladora ultrasuave para yoga o gym." },
-      { categoria: "Deportivas", nombre: "Playera Entrenamiento Nocturno Pro", precio: 595, descripcion: "Microperforación láser en zona lumbar para expulsar el calor." },
-      { categoria: "Deportivas", nombre: "Playera Manga Larga Compresión Azul", precio: 660, descripcion: "Ajuste firme de segunda piel para recuperación muscular activa." },
-      { categoria: "Deportivas", nombre: "Playera Pádel & Squash Pro", precio: 550, descripcion: "Tejido elástico bidireccional que no se pega al cuerpo con el sudor." },
-      { categoria: "Deportivas", nombre: "Playera Boxeo & Combate Ligera", precio: 500, descripcion: "Corte holgado en torso con caída fluida para entrenamiento de saco." },
-      { categoria: "Deportivas", nombre: "Playera Golf Técnica Transpirable", precio: 680, descripcion: "Acabado limpio con elasticidad silenciosa para swing completo." },
-      { categoria: "Deportivas", nombre: "Playera Outdoor Protección UV50", precio: 600, descripcion: "Bloquea rayos ultravioleta en actividades acuáticas o playa." },
-      { categoria: "Deportivas", nombre: "Playera Gym Hybrid Algodón/Spandex", precio: 540, descripcion: "92% algodón peinado y 8% elastano para ajuste atlético en pecho y brazos." },
+    const CATALOGO_100_UNICO = [
+      // ==================== 1. DEPORTIVAS (20 DISEÑOS DISTINTOS) ====================
+      { categoria: "Deportivas", nombre: "Velocity AeroDry Ultra-Light", precio: 490, descripcion: "Diseño sin costuras en hombros con microperforaciones láser dorsales para running de fondo." },
+      { categoria: "Deportivas", nombre: "Apex Compression Second-Skin", precio: 560, descripcion: "Patronaje anatómico de compresión gradual en pecho y dorsales con soporte muscular activo." },
+      { categoria: "Deportivas", nombre: "Vortex Mesh 360 Ventilated", precio: 520, descripcion: "Inserciones laterales de malla abierta hexagonal que aceleran la evaporación térmica." },
+      { categoria: "Deportivas", nombre: "ThermoCore Long-Sleeve Tech", precio: 640, descripcion: "Manga larga con puños con abertura para pulgar e interior térmico micropolar." },
+      { categoria: "Deportivas", nombre: "ZeroSeam Tubular Knit", precio: 590, descripcion: "Tejido circular continuo sin costuras laterales para cero fricción en entrenamientos largos." },
+      { categoria: "Deportivas", nombre: "IronGrip Cross-Training Tee", precio: 550, descripcion: "Refuerzo antiabrasión en clavículas y abdomen diseñado para levantamiento olímpico." },
+      { categoria: "Deportivas", nombre: "Stratos 105g Featherweight", precio: 470, descripcion: "Confección ultraligera de 105 gramos con cuello termosellado sin etiquetas." },
+      { categoria: "Deportivas", nombre: "NightPulse Reflective Runner", precio: 610, descripcion: "Bandas reflectantes geométricas en omóplatos y dobladillo trasero extendido." },
+      { categoria: "Deportivas", nombre: "CourtPro Raglan Stretch", precio: 580, descripcion: "Mangas tipo raglán articuladas en 4 vías para máxima amplitud en deportes de raqueta." },
+      { categoria: "Deportivas", nombre: "SilverIon Anti-Odor Active", precio: 530, descripcion: "Hilos tratados con iones de plata que bloquean bacterias durante sesiones dobles." },
+      { categoria: "Deportivas", nombre: "RidgeLine Trail Ripstop Tee", precio: 570, descripcion: "Panel superior antidesgarro resistente a correas de mochila de hidratación." },
+      { categoria: "Deportivas", nombre: "BarWork Calisthenics Muscle Cut", precio: 510, descripcion: "Sisa rebajada y corte en V que libera escápulas para dominadas y fondos." },
+      { categoria: "Deportivas", nombre: "ZenFlow Bamboo-Stretch Tee", precio: 620, descripcion: "Mezcla orgánica de bambú y elastano con caída fluida para movilidad y yoga." },
+      { categoria: "Deportivas", nombre: "HexaCool Laser-Vent Pro", precio: 595, descripcion: "Patrón de ventilación cortado a láser en forma de panal sobre la columna." },
+      { categoria: "Deportivas", nombre: "Endurance Recovery Compression", precio: 660, descripcion: "Manga larga de tejido de alta densidad con costuras planas de contraste." },
+      { categoria: "Deportivas", nombre: "SmashFlex Padel & Squash", precio: 550, descripcion: "Tejido micro-texturizado interno que evita que la tela se adhiera con el sudor." },
+      { categoria: "Deportivas", nombre: "RingSide Box-Cut Training", precio: 500, descripcion: "Corte amplio en torso con cuello acanalado grueso para movilidad explosiva." },
+      { categoria: "Deportivas", nombre: "Fairway Silent-Stretch Tech", precio: 680, descripcion: "Acabado mate silencioso y elasticidad rotacional para swing sin restricciones." },
+      { categoria: "Deportivas", nombre: "SolarShield UPF50+ Surf/Run", precio: 600, descripcion: "Bloqueo solar certificado UPF 50+ de secado instantáneo dentro y fuera del agua." },
+      { categoria: "Deportivas", nombre: "SculptFit Cotton-Elastane Gym", precio: 540, descripcion: "Corte ajustado en bíceps y pecho con caída recta en cintura para uso híbrido." },
 
-      // ==================== 2. FORMALES — COLECCIÓN POLOS (20 POLOS) ====================
-      { categoria: "Formales", nombre: "Polo Piqué Clásica Azul Marino", precio: 690, descripcion: "Tejido piqué de algodón peinado con cuello acanalado firme y 2 botones nacarados." },
-      { categoria: "Formales", nombre: "Polo Algodón Mercerizado Negra", precio: 740, descripcion: "Acabado satinado sedoso de alta densidad, ideal para usar debajo de saco o blazer." },
-      { categoria: "Formales", nombre: "Polo Blanca Ejecutiva Botones Ocultos", precio: 710, descripcion: "Tapeta limpia sin botones visibles y corte sastre slim-fit para oficina." },
-      { categoria: "Formales", nombre: "Polo Manga Larga Tejido Punto Fino", precio: 790, descripcion: "Puños acanalados de vestir y cuello estructurado que mantiene su forma todo el día." },
-      { categoria: "Formales", nombre: "Polo Tejido Jersey Supima Gris", precio: 750, descripcion: "Fibra extralarga ultrasuave con caída elegante tipo camisa casual." },
-      { categoria: "Formales", nombre: "Polo Cuello Mao Minimalista Arena", precio: 680, descripcion: "Cuello mandarín sin solapas con tapeta de 3 botones para un look contemporáneo." },
-      { categoria: "Formales", nombre: "Polo Cuello Abierto Tipo Resort", precio: 720, descripcion: "Cuello camisero abierto sin botones de inspiración italiana para eventos de día." },
-      { categoria: "Formales", nombre: "Polo Piqué Doble Hilo Carbón", precio: 730, descripcion: "Trama gruesa opaca de máxima durabilidad que no se transparenta ni se arruga." },
-      { categoria: "Formales", nombre: "Polo Cierre Metálico Discreto Negra", precio: 760, descripcion: "Media cremallera oculta tono sobre tono en lugar de botones tradicionales." },
-      { categoria: "Formales", nombre: "Polo Lino y Algodón Transpirable Marfil", precio: 770, descripcion: "Mezcla fresca de 35% lino natural y 65% algodón para climas cálidos." },
-      { categoria: "Formales", nombre: "Polo Ribete Contrastado Azul Noche", precio: 700, descripcion: "Finas líneas en cuello y bocamangas con corte entallado moderno." },
-      { categoria: "Formales", nombre: "Polo Tejido Interlock Satinado Blanca", precio: 740, descripcion: "Doble punto liso de tacto frío con cuello camisero reforzado." },
-      { categoria: "Formales", nombre: "Polo Antiarrugas Easy-Iron Azul Acero", precio: 710, descripcion: "Tratamiento técnico de fácil planchado que conserva apariencia impecable." },
-      { categoria: "Formales", nombre: "Polo Algodón Egipcio Corte Sastre", precio: 820, descripcion: "Confeccionada con algodón egipcio de fibra larga y botones de concha natural." },
-      { categoria: "Formales", nombre: "Polo Manga Larga Botonadura Oculta", precio: 810, descripcion: "Alternativa sofisticada a la camisa de vestir para reuniones ejecutivas." },
-      { categoria: "Formales", nombre: "Polo Tejido Micro-Waffle Piedra", precio: 720, descripcion: "Textura geométrica sutil que aporta volumen y elegancia smart-casual." },
-      { categoria: "Formales", nombre: "Polo Negra Monocromática Etiqueta Sastre", precio: 730, descripcion: "Negro profundo resistente a la decoloración con costuras ocultas." },
-      { categoria: "Formales", nombre: "Polo Cuello Camisero Entretelado", precio: 760, descripcion: "Cuello con entretela interna que se mantiene erguido incluso bajo un blazer." },
-      { categoria: "Formales", nombre: "Polo Piqué Ligera Transpirable Gris Perla", precio: 690, descripcion: "Punto abierto fresco para jornadas largas manteniendo porte formal." },
-      { categoria: "Formales", nombre: "Polo Ejecutiva Bolsillo Discreto", precio: 700, descripcion: "Bolsillo integrado sin costura visible y corte anatómico en hombros." },
+      // ==================== 2. FORMALES — POLOS (20 DISEÑOS DISTINTOS) ====================
+      { categoria: "Formales", nombre: "Polo Regent Piqué Clásica", precio: 690, descripcion: "Tejido piqué de doble trama con cuello acanalado indeformable y 2 botones de nácar." },
+      { categoria: "Formales", nombre: "Polo Savile Mercerizada", precio: 740, descripcion: "Algodón mercerizado de brillo sedoso y caída limpia para vestir bajo saco." },
+      { categoria: "Formales", nombre: "Polo Mayfair Tapeta Oculta", precio: 710, descripcion: "Diseño minimalista sin botones a la vista con corte sastre entallado." },
+      { categoria: "Formales", nombre: "Polo Kensington Manga Larga", precio: 790, descripcion: "Punto fino de algodón peinado con puños sastre abotonados." },
+      { categoria: "Formales", nombre: "Polo Belgravia Jersey Supima", precio: 750, descripcion: "Confeccionada en algodón Supima ultraliso de tacto frío y cuello estructurado." },
+      { categoria: "Formales", nombre: "Polo Mandarin Cuello Mao", precio: 680, descripcion: "Cuello mao limpio sin solapas con tapeta estrecha de 3 botones." },
+      { categoria: "Formales", nombre: "Polo Riviera Cuello Abierto", precio: 720, descripcion: "Cuello camisero abierto estilo italiano sin botones para eventos de día." },
+      { categoria: "Formales", nombre: "Polo Windsor Piqué Pesado", precio: 730, descripcion: "Gramaje alto de 240g totalmente opaco con aberturas laterales reforzadas." },
+      { categoria: "Formales", nombre: "Polo Bond Quarter-Zip", precio: 760, descripcion: "Cierre metálico discreto tono sobre tono en lugar de botonadura tradicional." },
+      { categoria: "Formales", nombre: "Polo Capri Lino-Algodón", precio: 770, descripcion: "Mezcla fresca de lino natural y algodón peinado con textura flamé sutil." },
+      { categoria: "Formales", nombre: "Polo Oxford Ribete Bicolor", precio: 700, descripcion: "Finas líneas contrastadas en el filo del cuello y puños con ajuste slim." },
+      { categoria: "Formales", nombre: "Polo Milan Interlock Satinado", precio: 740, descripcion: "Tejido interlock de doble cara que ofrece una superficie perfectamente lisa." },
+      { categoria: "Formales", nombre: "Polo Executive Easy-Iron", precio: 710, descripcion: "Acabado técnico antiarrugas ideal para viajes de negocios y jornadas largas." },
+      { categoria: "Formales", nombre: "Polo Giza 45 Algodón Egipcio", precio: 820, descripcion: "Fibra larga egipcia con botones de concha natural y costuras ocultas." },
+      { categoria: "Formales", nombre: "Polo PallMall Manga Larga Slim", precio: 810, descripcion: "Cuello con entretela interna que conserva la postura bajo blazer o suéter." },
+      { categoria: "Formales", nombre: "Polo Como Micro-Waffle", precio: 720, descripcion: "Tejido geométrico en relieve sutil que aporta textura ejecutiva moderna." },
+      { categoria: "Formales", nombre: "Polo Knightsbridge Monocromo", precio: 730, descripcion: "Teñido profundo de alta fijación con botones mate del mismo tono." },
+      { categoria: "Formales", nombre: "Polo St. James Cuello Camisero", precio: 760, descripcion: "Pie de cuello estructurado tipo camisa formal con comodidad de polo." },
+      { categoria: "Formales", nombre: "Polo Palermo Piqué Transpirable", precio: 690, descripcion: "Trama abierta de alta ventilación con corte anatómico en hombros." },
+      { categoria: "Formales", nombre: "Polo Westminster Bolsillo Oculto", precio: 700, descripcion: "Bolsillo integrado sin pespuntes visibles y caída sastre impecable." },
 
-      // ==================== 3. OVERSIZE (20 PLAYERAS) ====================
-      { categoria: "Oversize", nombre: "Playera Boxy Fit Heavyweight 280g Blanca", precio: 620, descripcion: "Corte cuadrado ancho, hombros caídos y cuello grueso acanalado de 3 cm." },
-      { categoria: "Oversize", nombre: "Playera Drop-Shoulder Negra 300g", precio: 650, descripcion: "Algodón extra grueso de caída rígida y estructurada estilo streetwear." },
-      { categoria: "Oversize", nombre: "Playera Acid Wash Vintage Carbón", precio: 690, descripcion: "Lavado mineral desgastado pieza por pieza con efecto retro." },
-      { categoria: "Oversize", nombre: "Playera Extra Ancha Tono Arena", precio: 610, descripcion: "Mangas amplias al codo y corte relajado pre-encogido." },
-      { categoria: "Oversize", nombre: "Playera Oversize Manga Larga Negra", precio: 720, descripcion: "Cuerpo amplio con puños ajustados que crean volumen en las mangas." },
-      { categoria: "Oversize", nombre: "Playera Skate Fit Doble Costura", precio: 630, descripcion: "Construcción ultrarresistente con pespuntes visibles en hombros." },
-      { categoria: "Oversize", nombre: "Playera Cuello Alto Mock Oversize", precio: 660, descripcion: "Cuello ligeramente elevado de ajuste firme con cuerpo holgado." },
-      { categoria: "Oversize", nombre: "Playera Heavy Cotton Azul Profundo", precio: 640, descripcion: "Teñido reactivo de alta fijación en tejido de punto cerrado." },
-      { categoria: "Oversize", nombre: "Playera Cropped Boxy Urbana", precio: 620, descripcion: "Largo ligeramente recortado a la cintura con ancho oversize." },
-      { categoria: "Oversize", nombre: "Playera Sun-Faded Gris Deslavado", precio: 680, descripcion: "Acabado desgastado por el sol con tacto suave vintage." },
-      { categoria: "Oversize", nombre: "Playera Oversize Aberturas Laterales", precio: 640, descripcion: "Pequeñas aberturas en el ruedo inferior para mejor caída sobre pants." },
-      { categoria: "Oversize", nombre: "Playera Waffle Térmica Holgada", precio: 670, descripcion: "Textura tipo gofre de algodón grueso para usar sola o en capas." },
-      { categoria: "Oversize", nombre: "Playera Pigment Dyed Negra Mate", precio: 690, descripcion: "Teñido con pigmentos naturales que ganan carácter con cada lavada." },
-      { categoria: "Oversize", nombre: "Playera Oversize Costura Invertida", precio: 650, descripcion: "Detalles de costura expuesta en hombros y sisa estilo deconstruido." },
-      { categoria: "Oversize", nombre: "Playera Jersey Pesado Azul Marino", precio: 640, descripcion: "Algodón cardado grueso de 275g con cuello grueso indeformable." },
-      { categoria: "Oversize", nombre: "Playera Oversize Bolsillo Cargo", precio: 670, descripcion: "Bolsillo utilitario amplio en el pecho con cierre oculto." },
-      { categoria: "Oversize", nombre: "Playera Manga Larga Boxy Blanca", precio: 710, descripcion: "Silueta amplia en algodón pesado con caída recta en mangas." },
-      { categoria: "Oversize", nombre: "Playera Stone Wash Gris Piedra", precio: 680, descripcion: "Lavado a la piedra para una textura suave y tono neutro único." },
-      { categoria: "Oversize", nombre: "Playera Hombro Caído Crudo Natural", precio: 610, descripcion: "Algodón sin blanquear en tono crudo natural con motas orgánicas." },
-      { categoria: "Oversize", nombre: "Playera Studio Heavyweight 310g", precio: 720, descripcion: "Nuestro gramaje más pesado para una estructura arquitectónica." },
+      // ==================== 3. OVERSIZE (20 DISEÑOS DISTINTOS) ====================
+      { categoria: "Oversize", nombre: "Monolith Boxy 300g Heavy", precio: 620, descripcion: "Corte cuadrado arquitectónico, hombros caídos y cuello grueso de 3.2 cm." },
+      { categoria: "Oversize", nombre: "Brutalist Drop-Shoulder Tee", precio: 650, descripcion: "Algodón cardado extra grueso de caída rígida con costuras dobles." },
+      { categoria: "Oversize", nombre: "Cipher Acid-Wash Vintage", precio: 690, descripcion: "Lavado mineral artesanal pieza por pieza con efecto desgastado único." },
+      { categoria: "Oversize", nombre: "Drape Elbow-Sleeve Oversize", precio: 610, descripcion: "Mangas amplias que llegan al codo con cuerpo holgado pre-encogido." },
+      { categoria: "Oversize", nombre: "Volume Long-Sleeve Cuffed", precio: 720, descripcion: "Cuerpo extragrande con puños acanalados firmes que abomban la manga." },
+      { categoria: "Oversize", nombre: "Concrete Skate-Fit Triple Stitch", precio: 630, descripcion: "Triple costura reforzada en hombros y sisas diseñada para uso rudo." },
+      { categoria: "Oversize", nombre: "Pillar High-Mock Neck Tee", precio: 660, descripcion: "Cuello elevado tipo mock-neck de 4 cm con silueta relajada." },
+      { categoria: "Oversize", nombre: "Abyss Heavy Jersey 285g", precio: 640, descripcion: "Tejido cerrado de alta densidad con teñido reactivo profundo." },
+      { categoria: "Oversize", nombre: "Horizon Cropped Boxy Cut", precio: 620, descripcion: "Largo recortado a la altura del cinturón con amplitud lateral marcada." },
+      { categoria: "Oversize", nombre: "Solstice Sun-Faded Tee", precio: 680, descripcion: "Acabado desgastado por exposición solar con tacto suave vintage." },
+      { categoria: "Oversize", nombre: "Slit-Hem Step-Back Oversize", precio: 640, descripcion: "Aberturas laterales en el ruedo y espalda 3 cm más larga que el frente." },
+      { categoria: "Oversize", nombre: "GridWaffle Thermal Oversize", precio: 670, descripcion: "Tejido tipo waffle grueso de algodón con textura tridimensional." },
+      { categoria: "Oversize", nombre: "Obsidian Pigment-Dyed Tee", precio: 690, descripcion: "Teñido con pigmentos minerales que envejecen con carácter tras cada lavado." },
+      { categoria: "Oversize", nombre: "InsideOut Exposed Seam Tee", precio: 650, descripcion: "Costuras invertidas visibles en hombros y mangas estilo deconstruido." },
+      { categoria: "Oversize", nombre: "Bastion 290g Heavy Cotton", precio: 640, descripcion: "Cuello de canalé grueso indeformable con cuerpo amplio estructurado." },
+      { categoria: "Oversize", nombre: "Utility Pocket Gusset Oversize", precio: 670, descripcion: "Bolsillo cargo con fuelle tridimensional en el pecho." },
+      { categoria: "Oversize", nombre: "Frame Boxy Long-Sleeve", precio: 710, descripcion: "Manga larga sin puño de caída recta y hombros marcadamente caídos." },
+      { categoria: "Oversize", nombre: "Quarry Stone-Wash Heavy", precio: 680, descripcion: "Lavado enzimático con piedra volcánica para suavidad inmediata." },
+      { categoria: "Oversize", nombre: "RawLoom Unbleached Cotton", precio: 610, descripcion: "Algodón crudo sin teñir ni blanquear con motas naturales de la semilla." },
+      { categoria: "Oversize", nombre: "Archive 320g Ultra-Heavy", precio: 720, descripcion: "Nuestro gramaje máximo de 320g para una caída pesada de alta gama." },
 
-      // ==================== 4. BÁSICAS (20 PLAYERAS) ====================
-      { categoria: "Básicas", nombre: "Playera Esencial Blanca 100% Algodón", precio: 420, descripcion: "Corte regular clásico indispensable para combinar con cualquier prenda." },
-      { categoria: "Básicas", nombre: "Playera Básica Negra Cuello Redondo", precio: 440, descripcion: "Algodón peinado suave de 200g que no se transparenta ni pierde color." },
-      { categoria: "Básicas", nombre: "Playera Casual Gris Jaspe", precio: 430, descripcion: "Textura suave mezcla de algodón natural de uso cotidiano." },
-      { categoria: "Básicas", nombre: "Playera Tono Arena Minimal", precio: 450, descripcion: "Color neutro versátil con costuras limpias y etiqueta impresa sin roce." },
-      { categoria: "Básicas", nombre: "Playera Azul Marino Clásica", precio: 440, descripcion: "Corte recto cómodo con refuerzo de hombro a hombro." },
-      { categoria: "Básicas", nombre: "Playera Básica Bolsillo Frontal", precio: 470, descripcion: "Detalle de bolsillo discreto en el pecho y tela respirable." },
-      { categoria: "Básicas", nombre: "Playera Básica Manga Larga Negra", precio: 510, descripcion: "Prenda ligera de entretiempo con ajuste cómodo." },
-      { categoria: "Básicas", nombre: "Playera Orgánica Suave Tacto", precio: 490, descripcion: "Algodón sustentable certificado con acabado lavado enzimático." },
-      { categoria: "Básicas", nombre: "Playera Blanca Cuello Reforzado", precio: 430, descripcion: "Ribete de elastano en cuello para evitar que se aguade con el uso." },
-      { categoria: "Básicas", nombre: "Playera Negra Corte Regular Diario", precio: 440, descripcion: "Pre-encogida industrialmente para conservar su talla exacta." },
-      { categoria: "Básicas", nombre: "Playera Gris Oxford Ligera", precio: 430, descripcion: "Tejido fresco de 180g ideal para climas cálidos." },
-      { categoria: "Básicas", nombre: "Playera Beige Crema Cotidiana", precio: 450, descripcion: "Tono cálido fácil de combinar con mezclilla o pantalones cargo." },
-      { categoria: "Básicas", nombre: "Playera Azul Cobalto Esencial", precio: 460, descripcion: "Color vibrante con teñido de alta resistencia al lavado." },
-      { categoria: "Básicas", nombre: "Playera Interior Invisible Blanca", precio: 390, descripcion: "Corte ajustado ligero diseñado para usar debajo de camisas." },
-      { categoria: "Básicas", nombre: "Playera Manga Raglán Bicolor Básica", precio: 480, descripcion: "Mangas en contraste suave con corte clásico cómodo." },
-      { categoria: "Básicas", nombre: "Playera Algodón Peinado 220g Blanca", precio: 470, descripcion: "Grosor intermedio premium que ofrece mayor estructura sin ser pesada." },
-      { categoria: "Básicas", nombre: "Playera Carbón Oscuro Minimal", precio: 450, descripcion: "Tono gris casi negro con acabado mate suave." },
-      { categoria: "Básicas", nombre: "Playera Manga Larga Cuello Redondo", precio: 520, descripcion: "Algodón suave sin puños apretados para máxima comodidad." },
-      { categoria: "Básicas", nombre: "Playera Piedra Clara Everyday", precio: 440, descripcion: "Básica versátil de corte anatómico que favorece la postura." },
-      { categoria: "Básicas", nombre: "Playera Azul Acero Clásica", precio: 450, descripcion: "Suavidad inmediata desde la primera puesta gracias a su lavado enzimático." },
+      // ==================== 4. BÁSICAS (20 DISEÑOS DISTINTOS) ====================
+      { categoria: "Básicas", nombre: "Foundation 100% Combed Cotton", precio: 420, descripcion: "Corte regular equilibrado en algodón peinado de 200g sin transparencias." },
+      { categoria: "Básicas", nombre: "Essential Crewneck 210g", precio: 440, descripcion: "Cuello redondo clásico con cinta de refuerzo interna de hombro a hombro." },
+      { categoria: "Básicas", nombre: "Everyday Melange Jersey", precio: 430, descripcion: "Hilado jaspeado suave de punto ligero para uso diario." },
+      { categoria: "Básicas", nombre: "PureForm Tagless Regular", precio: 450, descripcion: "Etiqueta serigrafiada en interior para cero roce y costuras limpias." },
+      { categoria: "Básicas", nombre: "Standard Straight-Hem Tee", precio: 440, descripcion: "Ruedo recto clásico con doble pespunte de alta resistencia." },
+      { categoria: "Básicas", nombre: "Pocket-Detail Classic Tee", precio: 470, descripcion: "Bolsillo frontal minimalista con corte ligeramente entallado en torso." },
+      { categoria: "Básicas", nombre: "Transition Long-Sleeve Basic", precio: 510, descripcion: "Manga larga ligera de 190g ideal como primera capa o prenda única." },
+      { categoria: "Básicas", nombre: "EcoWeave Organic Cotton", precio: 490, descripcion: "Algodón orgánico certificado con lavado enzimático ultrasuave." },
+      { categoria: "Básicas", nombre: "RibLock Collar Everyday", precio: 430, descripcion: "Cuello acanalado con 5% elastano para mantener su ajuste original." },
+      { categoria: "Básicas", nombre: "PreShrunk True-Fit Tee", precio: 440, descripcion: "Tratamiento térmico anti-encogimiento para conservar medidas exactas." },
+      { categoria: "Básicas", nombre: "Breeze 175g Summer Cotton", precio: 430, descripcion: "Tejido ligero transpirable diseñado para máxima frescura diaria." },
+      { categoria: "Básicas", nombre: "NeutralTone Soft-Touch", precio: 450, descripcion: "Acabado piel de durazno de tacto aterciopelado en corte regular." },
+      { categoria: "Básicas", nombre: "ColorLock Reactive Dye", precio: 460, descripcion: "Teñido reactivo de alta solidez que resiste decenas de lavadas." },
+      { categoria: "Básicas", nombre: "BaseLayer Slim Undershirt", precio: 390, descripcion: "Corte anatómico ceñido y largo extendido para usar fajada." },
+      { categoria: "Básicas", nombre: "TwoTone Raglan Everyday", precio: 480, descripcion: "Mangas raglán en contraste sutil con cuerpo de algodón suave." },
+      { categoria: "Básicas", nombre: "MidWeight 230g Supima", precio: 470, descripcion: "Grosor intermedio premium que aporta estructura sin perder suavidad." },
+      { categoria: "Básicas", nombre: "MatteFinish Carbon Tee", precio: 450, descripcion: "Acabado opaco sin brillo en punto compacto de algodón peinado." },
+      { categoria: "Básicas", nombre: "Relaxed-Cuff Long-Sleeve", precio: 520, descripcion: "Manga larga básica con terminación abierta sin resorte en muñeca." },
+      { categoria: "Básicas", nombre: "Contour-Shoulder Daily Tee", precio: 440, descripcion: "Costura de hombro adelantada 1.5 cm para mejor caída sobre el pecho." },
+      { categoria: "Básicas", nombre: "EnzymeWash Heritage Basic", precio: 450, descripcion: "Suavidad inmediata desde el primer uso con corte atemporal." },
 
-      // ==================== 5. GRÁFICAS (20 PLAYERAS) ====================
-      { categoria: "Gráficas", nombre: "Playera Estampado Arte Urbano", precio: 620, descripcion: "Serigrafía frontal en tintas plastisol de alta resistencia al lavado." },
-      { categoria: "Gráficas", nombre: "Playera Back Print Geométrico", precio: 650, descripcion: "Diseño minimalista al frente y gráfico de gran formato en la espalda." },
-      { categoria: "Gráficas", nombre: "Playera Rayas Horizontales Retro", precio: 590, descripcion: "Patrón de rayas tejidas en hilo con cuello en contraste." },
-      { categoria: "Gráficas", nombre: "Playera Tipografía Futurista Puff-Print", precio: 660, descripcion: "Estampado en relieve 3D sobre algodón pesado negro." },
-      { categoria: "Gráficas", nombre: "Playera Gráfico Vintage Desgastado", precio: 640, descripcion: "Impresión estilo archivo retro sobre tela con lavado suave." },
-      { categoria: "Gráficas", nombre: "Playera Ilustración Abstracta Blanca", precio: 610, descripcion: "Tinta base agua transpirable que no se siente rígida al tacto." },
-      { categoria: "Gráficas", nombre: "Playera Edición Especial Sundered ID", precio: 680, descripcion: "Emblema geométrico azul en pecho y coordenadas en espalda." },
-      { categoria: "Gráficas", nombre: "Playera Estampado Monocromo Minimal", precio: 600, descripcion: "Contraste limpio en blanco y negro con corte moderno." },
-      { categoria: "Gráficas", nombre: "Playera Arte Botánico Contemporáneo", precio: 630, descripcion: "Ilustración artística de alta definición sobre algodón peinado." },
-      { categoria: "Gráficas", nombre: "Playera Cyber-Grid Neón Azul", precio: 670, descripcion: "Gráfico técnico inspirado en planos arquitectónicos y circuitos." },
-      { categoria: "Gráficas", nombre: "Playera Tie-Dye Sutil Mineral", precio: 650, descripcion: "Teñido artesanal controlado en tonos neutros con logo bordado." },
-      { categoria: "Gráficas", nombre: "Playera Poster Fotográfico Retro", precio: 640, descripcion: "Estampado fotográfico en escala de grises con marco tipográfico." },
-      { categoria: "Gráficas", nombre: "Playera Bordado Frontal 3D", precio: 690, descripcion: "Emblema bordado de alta densidad en lugar de estampado impreso." },
-      { categoria: "Gráficas", nombre: "Playera Rayas Finas Marinero", precio: 580, descripcion: "Rayas delgadas clásicas en algodón suave de punto cerrado." },
-      { categoria: "Gráficas", nombre: "Playera Manga Larga Gráfico en Brazos", precio: 720, descripcion: "Tipografía vertical impresa a lo largo de ambas mangas." },
-      { categoria: "Gráficas", nombre: "Playera Estampado Reflectante Nocturno", precio: 680, descripcion: "Tinta especial que brilla al recibir luz directa en la oscuridad." },
-      { categoria: "Gráficas", nombre: "Playera Collage Surrealista", precio: 630, descripcion: "Composición gráfica moderna con colores de alta fijación." },
-      { categoria: "Gráficas", nombre: "Playera Minimal Logo Pecho", precio: 590, descripcion: "Detalle gráfico sutil en el lado izquierdo del pecho." },
-      { categoria: "Gráficas", nombre: "Playera Archivo Industrial Blueprint", precio: 660, descripcion: "Diagrama técnico estampado en blanco sobre algodón azul marino." },
-      { categoria: "Gráficas", nombre: "Playera Edición Limitada Aniversario", precio: 710, descripcion: "Etiqueta tejida numerada en el ruedo y serigrafía de archivo." }
+      // ==================== 5. GRÁFICAS (20 DISEÑOS DISTINTOS) ====================
+      { categoria: "Gráficas", nombre: "Kinetic Street-Art Screenprint", precio: 620, descripcion: "Serigrafía frontal multicolor en tintas plastisol de alta densidad." },
+      { categoria: "Gráficas", nombre: "Monogram Back-Print Geometry", precio: 650, descripcion: "Emblema minimalista en pecho y composición geométrica en espalda." },
+      { categoria: "Gráficas", nombre: "Yarn-Dyed Retro Stripes", precio: 590, descripcion: "Rayas horizontales tejidas directamente en el hilo con cuello ribeteado." },
+      { categoria: "Gráficas", nombre: "CyberType 3D Puff-Print", precio: 660, descripcion: "Tipografía futurista estampada en relieve tridimensional al tacto." },
+      { categoria: "Gráficas", nombre: "Distressed Archive Poster Tee", precio: 640, descripcion: "Gráfico estilo cartel retro con efecto craquelado sobre tela lavada." },
+      { categoria: "Gráficas", nombre: "Abstract Line-Art Waterbase", precio: 610, descripcion: "Ilustración artística impresa con tinta base agua transpirable." },
+      { categoria: "Gráficas", nombre: "Sundered ID Coordinates Tee", precio: 680, descripcion: "Emblema geométrico de la marca en pecho y coordenadas en espalda." },
+      { categoria: "Gráficas", nombre: "Noir Monolith Contrast Print", precio: 600, descripcion: "Arte gráfico de alto contraste en blanco y negro de líneas limpias." },
+      { categoria: "Gráficas", nombre: "Botanical Sketch High-Def", precio: 630, descripcion: "Ilustración botánica detallada impresa en alta resolución." },
+      { categoria: "Gráficas", nombre: "Blueprint Schematic Grid Tee", precio: 670, descripcion: "Diseño técnico inspirado en planos arquitectónicos y vectores." },
+      { categoria: "Gráficas", nombre: "Mineral Tie-Dye & Embroidery", precio: 650, descripcion: "Teñido artesanal controlado con logotipo bordado en el centro." },
+      { categoria: "Gráficas", nombre: "Halftone Photo-Frame Tee", precio: 640, descripcion: "Fotografía artística en trama de semitonos con marco tipográfico." },
+      { categoria: "Gráficas", nombre: "Satin-Stitch 3D Crest Tee", precio: 690, descripcion: "Emblema bordado de alta puntada en lugar de estampado impreso." },
+      { categoria: "Gráficas", nombre: "Breton Fine-Stripe Knit", precio: 580, descripcion: "Rayas marineras delgadas tejidas en algodón peinado suave." },
+      { categoria: "Gráficas", nombre: "Sleeve-Run Typography Long-Sleeve", precio: 720, descripcion: "Tipografía vertical estampada a lo largo de ambas mangas." },
+      { categoria: "Gráficas", nombre: "NightFlash Reflective Graphic", precio: 680, descripcion: "Estampado con microesferas reflectantes que brillan con luz directa." },
+      { categoria: "Gráficas", nombre: "Surreal Collage Screenprint", precio: 630, descripcion: "Composición gráfica contemporánea de 6 tintas serigráficas." },
+      { categoria: "Gráficas", nombre: "Micro-Emblem Chest Print", precio: 590, descripcion: "Gráfico minimalista de 4 cm ubicado en el cuadrante superior izquierdo." },
+      { categoria: "Gráficas", nombre: "Industrial Spec-Sheet Print", precio: 660, descripcion: "Ficha técnica industrial estampada en espalda con etiqueta tejida." },
+      { categoria: "Gráficas", nombre: "Founders Edition Numbered Tee", precio: 710, descripcion: "Gráfico conmemorativo de archivo con etiqueta numerada en ruedo." }
     ];
 
-    const PRODUCTOS_INICIALES = DATOS_CRUDOS.map((item, idx) => {
+    const PRODUCTOS_INICIALES = CATALOGO_100_UNICO.map((item, idx) => {
       const id = idx + 1;
-      const imgData = obtenerImagenUnica(id, item.categoria);
+      const imgData = obtenerImagenDistinta(id, item.categoria);
       return {
         id: id,
         codigo: `#${String(id).padStart(3, "0")}`,
@@ -764,7 +759,7 @@
       };
     });
 
-    let productos = JSON.parse(localStorage.getItem("tienda_100_playeras_polos_v5")) || PRODUCTOS_INICIALES;
+    let productos = JSON.parse(localStorage.getItem("tienda_100_disenos_unicos_v6")) || PRODUCTOS_INICIALES;
     let carrito = [];
     let categoriaActual = "Todas";
     let esAdmin = false;
@@ -773,15 +768,15 @@
 
     function guardarEnNavegador() {
       try {
-        localStorage.setItem("tienda_100_playeras_polos_v5", JSON.stringify(productos));
+        localStorage.setItem("tienda_100_disenos_unicos_v6", JSON.stringify(productos));
       } catch (e) {
         alert("Memoria llena en el navegador. Usa imágenes más ligeras.");
       }
     }
 
     function restaurarCatalogo100() {
-      if (confirm("¿Restaurar las 100 prendas originales (20 por clasificación, con Polos en Formales)?")) {
-        localStorage.removeItem("tienda_100_playeras_polos_v5");
+      if (confirm("¿Restaurar los 100 modelos originales con nombres, diseños e imágenes únicas?")) {
+        localStorage.removeItem("tienda_100_disenos_unicos_v6");
         productos = [...PRODUCTOS_INICIALES];
         renderizarCategorias();
         reiniciarYFiltrar();
@@ -972,7 +967,7 @@
       }
 
       const visibles = lista.slice(0, limiteVisible);
-      textoContador.textContent = `Mostrando ${visibles.length} de ${lista.length} prendas (${categoriaActual === 'Formales' ? 'Formales / Polos' : categoriaActual})`;
+      textoContador.textContent = `Mostrando ${visibles.length} de ${lista.length} diseños (${categoriaActual === 'Formales' ? 'Formales / Polos' : categoriaActual})`;
 
       contenedor.innerHTML = visibles.map(prod => `
         <div class="tarjeta">
@@ -1005,7 +1000,7 @@
         const restantes = lista.length - visibles.length;
         zonaCargarMas.innerHTML = `
           <button class="btn-neon-purpura" onclick="cargarMasProductos()">
-            Cargar más prendas (${restantes} disponibles)
+            Cargar más diseños (${restantes} disponibles)
           </button>
         `;
       } else {
